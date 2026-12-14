@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild the dashboard's file list from the video folders in this repo.
 
-Run after adding or changing a videoN/ folder:
+Run after adding or changing a videoN/ folder or media.json:
     python3 dashboard/build_files.py
 It rewrites the <script id="files"> block in dashboard/index.html. Then
 republish dashboard/index.html to the Posting HQ artifact (see README.md).
@@ -68,6 +68,32 @@ def kit(folder):
         hooks[os.path.basename(row.group(1))] = row.group(2).strip()
     return title, hooks
 
+def apply_media(items):
+    """Use media.json (kept by the video-making session) for titles, descriptions,
+    lengths, YouTube links and known posts. Files it doesn't list keep the scanned values."""
+    path = os.path.join(ROOT, 'media.json')
+    if not os.path.exists(path):
+        return items
+    media = json.load(open(path, encoding='utf-8'))
+    by = {}
+    for v in media.get('videos', []):
+        lg = v.get('long') or {}
+        if lg.get('path'):
+            by[lg['path']] = dict(t=lg.get('title'), sec=lg.get('seconds'), posted=lg.get('posted'), yt=lg.get('youtube'), desc=None, name=v.get('name'))
+        for sh in v.get('shorts', []):
+            by[sh.get('file')] = dict(t=sh.get('title'), sec=sh.get('seconds'), posted=sh.get('posted'), desc=sh.get('description'), name=v.get('name'))
+    for it in items:
+        m = by.get(it['path'])
+        if not m:
+            continue
+        if m['t']: it['t'] = m['t']
+        if m['name']: it['v'] = m['name']
+        if m['sec']: it['dur'] = round(m['sec'])
+        if m['desc']: it['desc'] = m['desc']
+        if m.get('yt'): it['yt'] = m['yt']
+        if m['posted']: it['posted'] = m['posted']
+    return items
+
 def main():
     folders = sorted([d for d in os.listdir(ROOT) if re.fullmatch(r'video\d+', d)], key=lambda d: int(d[5:]))
     items = []
@@ -94,6 +120,7 @@ def main():
                 hook = hook.replace("'", "'")
                 items.append({'id': f'v{n}s{i}', 'v': label, 't': hook, 'path': rel,
                               'size': os.path.getsize(os.path.join(ROOT, rel)), 'dur': dur(os.path.join(ROOT, rel)), 'k': ov[1]})
+    items = apply_media(items)
     data = json.dumps({'raw': RAW, 'items': items}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = open(PAGE, encoding='utf-8').read()
     new, count = re.subn(r'(<script id="files" type="application/json">)[\s\S]*?(</script>)',
