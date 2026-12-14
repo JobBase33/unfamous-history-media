@@ -31,7 +31,7 @@ OVERRIDE = {
  'video2/A_Day_in_the_Life_of_a_Gladiator.mp4': (None, r'day as a roman gladiator|gladiator was really like'),
  'video2/shorts/01_thumbs_myth.mp4': (None, r'thumbs?'),
  'video2/shorts/02_referees.mp4': (None, r'referee'),
- 'video2/shorts/03_barley_men.mp4': (None, r'barley'),
+ 'video2/shorts/03_barley_men.mp4': (None, r'barley|gladiator diet|hordearii'),
  'video2/shorts/04_mismatch.mp4': (None, r'mismatch'),
  'video2/shorts/05_the_oath.mp4': (None, r'volunteer|\boath\b'),
  'video2/shorts/06_did_they_die.mp4': (None, r'die in the arena|gladiators die|did they die'),
