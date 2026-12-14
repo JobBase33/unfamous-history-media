@@ -1,0 +1,385 @@
+{
+ "updated": "2026-12-14",
+ "creators": [
+  {
+   "name": "History Bypass",
+   "platform": "YouTube Shorts",
+   "followers": "879K subs (Dec 2026)",
+   "whatWorks": "Dark person-centred stories, cliffhanger titles with no date, ~2.7 Shorts/day",
+   "example": "Irma Grese: The Hyena of Auschwitz #shorts",
+   "exampleViews": "34.2M",
+   "source": "https://vidiq.com/youtube-stats/channel/@historybypass/index.md"
+  },
+  {
+   "name": "Simple History",
+   "platform": "YouTube Shorts",
+   "followers": "5.12M subs",
+   "whatWorks": "Animated cartoon; one weird object or trick per Short",
+   "example": "Ways to Trick a Sniper: Life-size Fake Soldiers",
+   "exampleViews": "23.1M",
+   "source": "https://vidiq.com/youtube-stats/channel/@SimpleHistory/index.md"
+  },
+  {
+   "name": "Tasting History (Max Miller)",
+   "platform": "YouTube Shorts / TikTok",
+   "followers": "4.55M subs",
+   "whatWorks": "Daily life via food; object + year title; warm host voice",
+   "example": "Making Hot Chocolate from 1747",
+   "exampleViews": "20.2M",
+   "source": "https://vidiq.com/youtube-stats/channel/@TastingHistory/index.md"
+  },
+  {
+   "name": "Epic History",
+   "platform": "YouTube Shorts",
+   "followers": "3.24M subs",
+   "whatWorks": "Question titles about big names; 'X in 60 seconds'",
+   "example": "Napoleon's Greatest Crime?",
+   "exampleViews": "5.5M",
+   "source": "https://vidiq.com/youtube-stats/channel/@epichistorytv/index.md"
+  },
+  {
+   "name": "Kings and Generals",
+   "platform": "YouTube Shorts",
+   "followers": "4.23M subs",
+   "whatWorks": "One ancient tactic explained with animated map",
+   "example": "How to Use the False Gap to Win Battles",
+   "exampleViews": "6.4M",
+   "source": "https://vidiq.com/youtube-stats/channel/@KingsandGenerals/index.md"
+  },
+  {
+   "name": "History Matters",
+   "platform": "YouTube",
+   "followers": "1.92M subs",
+   "whatWorks": "Simple cartoon + narrator answering a 'Why...?' question",
+   "example": "Why was Napoleon exiled to Elba? (Short)",
+   "exampleViews": "2.37M",
+   "source": "https://vidiq.com/youtube-stats/channel/@HistoryMatters/index.md"
+  },
+  {
+   "name": "The History Gossip (Katie Kennedy)",
+   "platform": "TikTok",
+   "followers": "~600K (2025)",
+   "whatWorks": "Gossip tone about ordinary/overlooked people; cheeky question hooks; own accent",
+   "example": "Was Anne of Cleves a minger?",
+   "exampleViews": "unverified (went viral)",
+   "source": "https://www.history.co.uk/articles/katie-kennedy-the-history-gossip-interview"
+  },
+  {
+   "name": "LivesandTimesHistory (James)",
+   "platform": "TikTok",
+   "followers": "115K (2022)",
+   "whatWorks": "Taboo/shocking topics; strict accuracy",
+   "example": "Europe's most inbred king",
+   "exampleViews": "~500K overnight at ~40 followers",
+   "source": "https://www.netinfluencer.com/james-of-livesandtimeshistory/"
+  },
+  {
+   "name": "Chloe vs History",
+   "platform": "TikTok / IG / YouTube",
+   "followers": ">1M combined (2026)",
+   "whatWorks": "POV time-traveller vlog; reactions to food, crowds, danger",
+   "example": "Titanic: trying to warn the captain",
+   "exampleViews": "4.3M",
+   "source": "https://www.techeblog.com/chloe-vs-history-story-behind-the-scenes-creator-jonathan-laramy/"
+  },
+  {
+   "name": "Gen Z Teaches History (Lauren Cella)",
+   "platform": "TikTok / Instagram",
+   "followers": "n/a",
+   "whatWorks": "Recurring persona series, ~60s, humour and slang, catchphrase",
+   "example": "French Revolution episode",
+   "exampleViews": "~2M (series ~30M total)",
+   "source": "https://www.edsurge.com/news/2023-10-24-gen-z-teaches-history-is-a-viral-tiktok-series-that-mixes-learning-and-humor"
+  },
+  {
+   "name": "Dr. Pardon (medievalist)",
+   "platform": "TikTok",
+   "followers": "~73K (2023)",
+   "whatWorks": "Correcting viral medieval myths; trend formats",
+   "example": "Did medieval women marry at 13? (correction)",
+   "exampleViews": "1.3M",
+   "source": "https://medieval.nd.edu/news-events/news/dr-pardon-a-medievalists-adventures-on-tiktok"
+  },
+  {
+   "name": "@gaiusflavius (Artur Hulu)",
+   "platform": "TikTok",
+   "followers": "~50K (2023)",
+   "whatWorks": "Participatory Rome prompt started the 'Roman Empire' trend",
+   "example": "How often do men think about the Roman Empire?",
+   "exampleViews": "#RomanEmpire 1.8B tag views",
+   "source": "https://openinfluence.com/behind-the-trend-how-the-roman-empire-became-a-tiktok-sensation/"
+  }
+ ],
+ "rules": [
+  {
+   "area": "hook",
+   "rule": "Put the payoff tension on screen and in the voiceover in the first 1-2 seconds.",
+   "why": "Instagram tells creators to hook in the first 3s and reports skip rate (skips under 3s); TikTok weighs finish/skip.",
+   "strength": "official",
+   "source": "https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through"
+  },
+  {
+   "area": "hook",
+   "rule": "Open on a person, object or danger, never on a date or era.",
+   "why": "Top history Shorts lead with a person or object (Irma Grese, Hot Chocolate from 1747); dates only appear as a modifier.",
+   "strength": "data",
+   "source": "https://vidiq.com/youtube-stats/channel/@TastingHistory/index.md"
+  },
+  {
+   "area": "hook",
+   "rule": "Use taboo, gross or dangerous daily-life angles for the Unfamous person.",
+   "why": "Inbred king got ~500K at 40 followers; Roman latrines is toldinstone's top video.",
+   "strength": "data",
+   "source": "https://www.netinfluencer.com/james-of-livesandtimeshistory/"
+  },
+  {
+   "area": "format",
+   "rule": "Keep the cartoon narrator's personality strong and irreverent, not lecture-like.",
+   "why": "History Gossip's growth exploded after she dropped a formal style; Gen Z Teaches History hit ~30M via a persona.",
+   "strength": "anecdotal",
+   "source": "https://www.history.co.uk/articles/katie-kennedy-the-history-gossip-interview"
+  },
+  {
+   "area": "length",
+   "rule": "Keep the default at 24-35s and optimise for percent watched and rewatches.",
+   "why": "Shorter TikToks have the highest % watched; Revid median views peak at 16-30s; % watched correlates with views.",
+   "strength": "data",
+   "source": "https://egusphere.copernicus.org/preprints/2022/egusphere-2022-494/egusphere-2022-494-manuscript-version3.pdf"
+  },
+  {
+   "area": "length",
+   "rule": "Test some 60-70s cuts on TikTok for top ideas.",
+   "why": "Buffer 1.1M TikToks: 60s+ had the highest median reach; Creator Rewards pays only for videos over 1 min.",
+   "strength": "data",
+   "source": "https://buffer.com/resources/longer-tiktoks-get-more-views-data/"
+  },
+  {
+   "area": "format",
+   "rule": "Design the ending to loop back into the opening line.",
+   "why": "YouTube now counts replays as views; rewatches add watch time on all platforms.",
+   "strength": "official",
+   "source": "https://support.google.com/youtube/answer/10059070"
+  },
+  {
+   "area": "format",
+   "rule": "Burn in on-screen captions and a short title card.",
+   "why": "A TikTok virality study found in-video text captions help virality; many viewers watch muted.",
+   "strength": "data",
+   "source": "https://par.nsf.gov/servlets/purl/10408866"
+  },
+  {
+   "area": "format",
+   "rule": "End with a line people want to send to a friend.",
+   "why": "Mosseri: watch time, likes and sends are the top three signals; sends per reach correlate most with reach.",
+   "strength": "official",
+   "source": "https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/"
+  },
+  {
+   "area": "caption",
+   "rule": "Write a one-line caption with the searchable keywords (person, place, era).",
+   "why": "TikTok uses captions/hashtags as video information; IG hashtags help search, not reach.",
+   "strength": "official",
+   "source": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/"
+  },
+  {
+   "area": "hashtags",
+   "rule": "Use 3-5 specific hashtags (e.g. #ancientrome #history #romanempire), never more than 5.",
+   "why": "Instagram capped hashtags at 5 in Dec 2025; Mosseri says hashtags don't increase reach.",
+   "strength": "official",
+   "source": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/"
+  },
+  {
+   "area": "hashtags",
+   "rule": "Don't use #shorts on TikTok or Instagram; it is optional on YouTube.",
+   "why": "YouTube classifies any vertical video up to 3 min as a Short; the Shorts lead says hashtags aren't necessary.",
+   "strength": "official",
+   "source": "https://support.google.com/youtube/answer/10059070"
+  },
+  {
+   "area": "crosspost",
+   "rule": "Upload a clean, watermark-free master natively to each platform.",
+   "why": "Instagram makes Reels with other apps' watermarks less discoverable; your own logo is fine.",
+   "strength": "official",
+   "source": "https://tubefilter.com/2021/02/10/instagram-reels-with-tiktok-watermark-less-discoverable/"
+  },
+  {
+   "area": "crosspost",
+   "rule": "Post your own originals everywhere; never repost others' clips.",
+   "why": "TikTok, Instagram (2026) and YouTube (Oct 2026) all de-recommend unoriginal reposts of others' content.",
+   "strength": "official",
+   "source": "https://searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/"
+  },
+  {
+   "area": "cadence",
+   "rule": "Post at least 3-5 times a week per platform, and scale toward daily once the pipeline allows.",
+   "why": "Buffer 11.4M posts: views per post +17% at 2-5/wk and +34% at 11+/wk vs 1/wk, mostly via more breakout chances.",
+   "strength": "data",
+   "source": "https://buffer.com/resources/how-often-should-you-post-on-tiktok/"
+  },
+  {
+   "area": "cadence",
+   "rule": "Don't fear multiple posts per day, but space them a few hours apart and vary the topic.",
+   "why": "YouTube says quantity is not a factor; there is no official same-day penalty on IG or TikTok; fatigue risk is anecdotal.",
+   "strength": "consensus",
+   "source": "https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/"
+  },
+  {
+   "area": "cadence",
+   "rule": "Never delete and re-upload a Short that underperformed.",
+   "why": "YouTube's Shorts lead says this risks being treated as spam.",
+   "strength": "official",
+   "source": "https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/"
+  },
+  {
+   "area": "timing",
+   "rule": "Pick a consistent posting time for workflow reasons, not for reach.",
+   "why": "YouTube says time of day isn't a factor to optimise; a TikTok study found no significant upload-time effect.",
+   "strength": "official",
+   "source": "https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/"
+  },
+  {
+   "area": "timing",
+   "rule": "Judge a video after 7 days, not in the first hours.",
+   "why": "In the geoscience study most views came in week one; Shorts traffic grows or tapers after seed testing.",
+   "strength": "data",
+   "source": "https://egusphere.copernicus.org/preprints/2022/egusphere-2022-494/egusphere-2022-494-manuscript-version3.pdf"
+  },
+  {
+   "area": "format",
+   "rule": "Use Instagram Trial Reels to A/B test hooks on non-followers.",
+   "why": "Instagram built Trial Reels to show a reel only to non-followers first.",
+   "strength": "official",
+   "source": "https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through"
+  },
+  {
+   "area": "format",
+   "rule": "Measure engaged views, swipe-away rate and skip rate, not raw views.",
+   "why": "YouTube views now count every start; engaged views and swipe-away rate show real interest; IG reports skip rate.",
+   "strength": "official",
+   "source": "https://support.google.com/youtube/answer/10059070"
+  },
+  {
+   "area": "format",
+   "rule": "Make each part of a series standalone and pin Part 1.",
+   "why": "FYP viewers arrive mid-series; series help follows, but there is no hard data.",
+   "strength": "anecdotal",
+   "source": "https://socialk.it/en/blog/tiktok-series-content-strategy"
+  },
+  {
+   "area": "format",
+   "rule": "Show the source as one short on-screen line and keep accuracy strict.",
+   "why": "History creators delete erroneous videos; inaccurate or AI-reveal accounts drew backlash.",
+   "strength": "anecdotal",
+   "source": "https://www.netinfluencer.com/james-of-livesandtimeshistory/"
+  }
+ ],
+ "hooks": [
+  {
+   "type": "Taboo / shock",
+   "template": "This [job] had the worst [body thing] in [place]",
+   "example": "This Roman fuller washed clothes in human pee",
+   "why": "Taboo topics drove ~500K views at 40 followers"
+  },
+  {
+   "type": "Myth-bust",
+   "template": "No, [common belief]. Here's what actually happened",
+   "example": "No, gladiators almost never fought to the death",
+   "why": "Myth corrections are top videos for Dr. Pardon (1.3M) and Epic History (4.5M)"
+  },
+  {
+   "type": "You wouldn't survive",
+   "template": "You wouldn't last one day as a [role]",
+   "example": "You wouldn't last one day as an Ice Age child",
+   "why": "Danger plus 2nd person; matches Colosseum-danger and survival-food hits"
+  },
+  {
+   "type": "Gross daily life",
+   "template": "This is what [ordinary act] was like in [era]",
+   "example": "This is what going to the toilet in Rome was like",
+   "why": "Roman latrines is toldinstone's top video; medieval junk food 5.6M"
+  },
+  {
+   "type": "POV / day-in-the-life",
+   "template": "POV: you're a [role] and it's [time of day]",
+   "example": "POV: you're a gladiator and it's 5am on fight day",
+   "why": "POV time-travel (Chloe vs History 4.3M) and roleplay skits go viral"
+  },
+  {
+   "type": "Object + date",
+   "template": "[Everyday thing] from [year/era]",
+   "example": "Breakfast for a Roman soldier, 100 AD",
+   "why": "Tasting History object+year Shorts hit 14-20M"
+  },
+  {
+   "type": "Cheeky question",
+   "template": "Was [person] really [blunt judgement]?",
+   "example": "Was a gladiator actually a celebrity?",
+   "why": "Anne of Cleves question was History Gossip's breakout; question titles top Epic History"
+  },
+  {
+   "type": "Number / price",
+   "template": "A [role] earned [number]. That bought [relatable thing]",
+   "example": "A legionary earned 225 denarii a year. Here is what that bought",
+   "why": "Concrete numbers give an instant curiosity gap (consensus, not tested)"
+  },
+  {
+   "type": "Cliffhanger moment",
+   "template": "The moment [person] realised [twist]...",
+   "example": "The moment the Pompeii baker realised the sky was falling",
+   "why": "Cliffhanger titles carry History Bypass's 23-28M Shorts"
+  },
+  {
+   "type": "Weird trick",
+   "template": "How [people] [solved problem] with [odd thing]",
+   "example": "How Romans cleaned their teeth with crushed bone and shell",
+   "why": "Weird trick/object Shorts hit 6-23M (Simple History, Kings and Generals)"
+  }
+ ],
+ "avoid": [
+  {
+   "what": "Date-first or era-first openings (e.g. 'In 79 AD...')",
+   "why": "No top history Short in the sample leads with a date; the first 3s decide skip rate",
+   "source": "https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through"
+  },
+  {
+   "what": "Slow intros, logos or title cards before the hook",
+   "why": "Instagram reports skip rate (skips within 3s); TikTok weighs skips",
+   "source": "https://www.tiktok.com/transparency/en/recommendation-system/"
+  },
+  {
+   "what": "Formal, lecture-style or overly academic narration",
+   "why": "History Gossip grew after dropping a formal style; lecture-style videos get less engagement",
+   "source": "https://www.history.co.uk/articles/katie-kennedy-the-history-gossip-interview"
+  },
+  {
+   "what": "Cross-posting with another app's watermark",
+   "why": "Instagram makes watermarked Reels less discoverable",
+   "source": "https://tubefilter.com/2021/02/10/instagram-reels-with-tiktok-watermark-less-discoverable/"
+  },
+  {
+   "what": "Hashtag stuffing and long hashtag blocks",
+   "why": "Instagram caps at 5; Mosseri and TikTok say more hashtags don't add reach",
+   "source": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/"
+  },
+  {
+   "what": "Deleting and re-uploading flops",
+   "why": "YouTube's Shorts lead says it risks being treated as spam",
+   "source": "https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/"
+  },
+  {
+   "what": "Factual errors or undisclosed AI",
+   "why": "Rome-denial and AI-reveal accounts drew backlash; creators delete error videos",
+   "source": "https://www.techeblog.com/chloe-vs-history-story-behind-the-scenes-creator-jonathan-laramy/"
+  },
+  {
+   "what": "Judging success on raw YouTube views",
+   "why": "Since Mar 2025 every start counts as a view; engaged views show real interest",
+   "source": "https://support.google.com/youtube/answer/10059070"
+  },
+  {
+   "what": "Series parts that need the previous part to make sense",
+   "why": "Most viewers arrive from the feed with no context",
+   "source": "https://socialk.it/en/blog/tiktok-series-content-strategy"
+  }
+ ]
+}
