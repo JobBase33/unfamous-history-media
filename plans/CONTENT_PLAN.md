@@ -27,13 +27,38 @@ For every era: one **day in the life** video (8–9 min, a stick-figure guide fr
 7. You use a Viking king's name every day (Bluetooth).
 8. A woman in Hedeby could divorce her husband whenever she wanted.
 
+### Viking myths episode (about 1 hour): myths and hooks
+Each segment opens a loop with the hook, explains where the myth came from, gives the evidence, closes the loop, and teases the next myth. Ideas only; nothing is scripted yet.
+
+| # | Myth | Hook | The answer (source) |
+|---|---|---|---|
+| 1 | Horned helmets | "Vikings never wore this, and an opera costume designer is to blame." | Gjermundbu helmet has no horns; horns from Carl Emil Doepler's 1876 *Ring* costumes |
+| 2 | Drinking from skulls | "Vikings supposedly drank from their enemies' skulls. One bad translation started it." | Ole Worm (1636) misread "curved branches of skulls" (animal horns) in the poem *Krákumál* |
+| 3 | Flaming boat funerals | "Everyone thinks Viking funerals meant a flaming longboat. Almost nobody got one." | Most people were buried or cremated without a ship; Ibn Fadlan's ship-burning (922) was on land, not at sea |
+| 4 | Filthy barbarians | "Vikings were called filthy savages, but their graves keep turning up tweezers." | Combs, tweezers, ear spoons; Saturday = "laugardagur" (washing day); John of Wallingford's complaint |
+| 5 | Every Viking was a raider | "Most Vikings weren't Vikings." | "Víking" was a raiding trip; most people farmed, fished and traded |
+| 6 | Berserkers on magic mushrooms | "Berserkers went into battle high. Or did they?" | An 18th-century guess (Ödmann, 1784); no direct evidence; newer guesses (henbane) are also unproven |
+| 7 | Giant blond warriors | "The average Viking man was about as tall as you." | Skeletons average about 172 cm for men; DNA shows mixed ancestry (Margaryan et al. 2020, *Nature*) |
+| 8 | Vikings were one people | "Some 'Vikings' in Scotland had no Scandinavian DNA at all." | Margaryan et al. 2020: locals in Orkney buried as Vikings; Viking was a way of life, not an ethnicity |
+| 9 | Every warrior went to Valhalla | "Half the warriors who died in battle didn't go to Valhalla." | Freyja chose half the slain for Fólkvangr (*Grímnismál*) |
+| 10 | Vikings were lawless | "Vikings had a parliament before England did." | Things and the Icelandic Althing (930); the law-speaker recited the law from memory |
+| 11 | Dragon heads on every ship | "Most Viking ships looked boring." | Carved prows were rare and mostly on high-status ships (Oseberg) |
+| 12 | Shieldmaidens everywhere | "One grave rewrote the shieldmaiden story, and the argument isn't over." | Birka Bj 581 (Hedenstierna-Jonson et al. 2017), still debated |
+| 13 | The one that's TRUE: Vikings reached America | "This sounds like a myth. It's not, and we know the exact year." | L'Anse aux Meadows, Newfoundland; wood cut in 1021 (Kuitems et al. 2021, *Nature*) |
+| 14 | The Vikings just vanished | "The Vikings never disappeared. They became Denmark, Norway and Sweden." | Christian kingdoms by about 1100; Normandy's Normans (Rollo, 911) conquered England in 1066 |
+
+**Whole-episode loop:** tease no. 13 at the start ("one of these 'myths' is actually true, and you probably don't believe it"), and reveal it near the end.
+
+### Viking day in the life
+Drafted as Ulf, a comb-maker in the trading town of Hedeby, c. 965 (`video4_script.md`). Alternative from the call: a farmer who sometimes goes raiding, living in a longhouse (morning chores, a trading trip, a feast, sagas by the fire). Pick one before production.
+
 ## 2. Weekly hour-long episodes: one category each
 Not tied to one era's day in the life. Each is a single theme, about an hour, built on open loops (each segment raises a question and answers it, then teases the next).
 
 **Myth episodes (one period or empire)**
 1. Ancient Rome: myths you still believe
 2. Cavemen myths (Ice Age)
-3. **Viking myths**: horned helmets, drinking from skulls (a 17th-century mistranslation), dirty barbarians, berserkers on mushrooms, every Viking was a raider, Vikings and America
+3. **Viking myths**: full list of 14 with hooks above
 4. Medieval myths: flat Earth, nobody bathed, knights craned onto horses, chastity belts
 5. Ancient Egypt myths: slaves built the pyramids, mummy curses
 6. Pirate myths: walking the plank, treasure maps, eye patches
