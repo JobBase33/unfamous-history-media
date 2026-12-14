@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unfamous History Posting HQ</title>
-<meta name="claude:search" content="A social media command center for a history video channel posting on YouTube, Instagram and TikTok. It tracks every post and where it went, finds timing, length and topic patterns across platforms, and has a coach that turns those trends into a posting plan and calendar. Like a creator analytics dashboard combined with a content calendar and growth coach.">
+<meta name="claude:search" content="A social media command center for a history video channel posting on YouTube, Instagram and TikTok. It holds every video file in To post and Posted folders for download, tracks every post and where it went, finds timing, length and topic patterns across platforms, and has a coach that turns those trends into a posting plan and calendar. Like a creator analytics dashboard combined with a content calendar and growth coach.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +111,15 @@ form.add .wide{grid-column:1/-1}
 .mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
 .banner{background:light-dark(#fff1de,#3a2a12);color:var(--ink);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
 .banner[hidden]{display:none}
+a.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;text-decoration:none;color:var(--ink)}
+a.btnl.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.file .nm{font-weight:700}.file .meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:4px}
+.file .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.file .acts button,.file .acts a{min-height:40px}
+.on{font-weight:700}.on.no{color:var(--mut);font-weight:500;text-decoration:line-through}
+.grp{font-weight:800;font-size:18px;margin:26px 0 4px}
+@media(max-width:600px){.file{grid-template-columns:1fr}.file .acts{justify-content:flex-start}}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;font-size:14px}.day{grid-template-columns:1fr}.kpi .big{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -126,7 +135,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
   <div class="rail"><i></i><i></i><i></i></div>
 </header>
 <nav><div class="wrap scroll" id="tabs">
-  <a href="#overview">Overview</a><a href="#trends">Trends</a><a href="#coach">Coach</a><a href="#plan">Plan</a><a href="#library">Library</a><a href="#posts">All posts</a>
+  <a href="#overview">Overview</a><a href="#trends">Trends</a><a href="#coach">Coach</a><a href="#plan">Plan</a><a href="#files">Files</a><a href="#library">Library</a><a href="#posts">All posts</a>
 </div></nav>
 <main class="wrap">
   <div class="banner" id="msg" hidden></div>
@@ -198,6 +207,14 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
     <div id="cal"></div>
   </section>
 
+  <section class="view" id="v-files">
+    <h1 id="f-head">Your video files</h1>
+    <p class="lede">Every video and Short you've made, ready to download. A file moves to <b>Posted</b> on its own once the tracker sees it live on every platform it belongs on (TikTok, Instagram and YouTube for Shorts; YouTube for long videos). You can also move files by hand.</p>
+    <div class="tools"><div class="seg" id="folder" role="group" aria-label="Folder"></div><a class="btnl" id="zip" href="https://github.com/JobBase33/unfamous-history-media/archive/refs/heads/main.zip">Download everything (.zip)</a></div>
+    <div id="flist"></div>
+    <p class="note">Download opens the video in a new tab. On a computer it saves or plays; use Save there if it plays. On a phone, tap Share, then Save Video. New videos appear here once they're added to the repo and the page is rebuilt.</p>
+  </section>
+
   <section class="view" id="v-library">
     <h1 id="l-head">Your content library</h1>
     <p class="lede">Everything in your upload kits, and which platforms each piece is already on. Empty cells are free posts waiting to happen.</p>
@@ -229,42 +246,22 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 {"video":"7BmeGxzH3PM","video_title":"Romans really did wash their clothes with urine. #history #romanempire #funfacts #historyfacts","published_at":"2026-12-14T00:54:03Z","video_length":"0:00:38","video_view_count":245,"video_like_count":7,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=7BmeGxzH3PM"}]}
 </script>
 
+<script id="files" type="application/json">
+{"raw":"https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/","items":[{"id":"v1","v":"Ordinary day in Rome","t":"What an Ordinary Day in Ancient Rome Was Really Like","long":1,"path":"video1/main.mp4","size":86482875,"dur":544,"k":"ordinary day in ancient rome","extras":["video1/thumbnail.jpg"]},{"id":"v1s1","v":"Ordinary day in Rome","t":"Most Romans weren't emperors. Meet Marcus","path":"video1/shorts/01_most_romans.mp4","size":6625636,"dur":43,"k":"marcus|weren'?t emperors|ordinary workers"},{"id":"v1s2","v":"Ordinary day in Rome","t":"Romans washed clothes with urine","path":"video1/shorts/02_pee_laundry.mp4","size":6859202,"dur":40,"k":"urine|laundr|fullonica"},{"id":"v1s3","v":"Ordinary day in Rome","t":"Garum, the fish sauce","path":"video1/shorts/03_garum.mp4","size":6836025,"dur":44,"k":"garum|fermented fish"},{"id":"v1s4","v":"Ordinary day in Rome","t":"The free grain dole","path":"video1/shorts/04_grain_dole.mp4","size":8650837,"dur":53,"k":"grain dole|free grain|free food|\\bdole\\b"},{"id":"v1s5","v":"Ordinary day in Rome","t":"Romans had no soap","path":"video1/shorts/05_no_soap.mp4","size":5737665,"dur":45,"k":"\\bsoap\\b|strigil"},{"id":"v1s6","v":"Ordinary day in Rome","t":"The rigged dinner party","path":"video1/shorts/06_rigged_dinner.mp4","size":9698724,"dur":60,"k":"rigged|dinner"},{"id":"v1s7","v":"Ordinary day in Rome","t":"The vomitorium myth","path":"video1/shorts/07_vomitorium.mp4","size":2321777,"dur":13,"k":"vomitor"},{"id":"v1s8","v":"Ordinary day in Rome","t":"A Roman night","path":"video1/shorts/08_roman_night.mp4","size":9943622,"dur":66,"k":"roman night|rome at night|all night|deliveries"},{"id":"v2","v":"Gladiator","t":"What a Day as a Roman Gladiator Was Really Like","long":1,"path":"video2/A_Day_in_the_Life_of_a_Gladiator.mp4","size":80911984,"dur":413,"k":"day as a roman gladiator|gladiator was really like","extras":["video2/A_Day_in_the_Life_of_a_Gladiator.srt","video2/UPLOAD_KIT.md","video2/thumbnail_A.jpg","video2/thumbnail_B.jpg","video2/thumbnail_C.jpg"]},{"id":"v2s1","v":"Gladiator","t":"Thumbs down? Nobody actually knows","path":"video2/shorts/01_thumbs_myth.mp4","size":5992821,"dur":30,"k":"thumbs?"},{"id":"v2s2","v":"Gladiator","t":"Gladiator fights had REFEREES","path":"video2/shorts/02_referees.mp4","size":3892362,"dur":21,"k":"referee"},{"id":"v2s3","v":"Gladiator","t":"Gladiators were called 'barley men'","path":"video2/shorts/03_barley_men.mp4","size":7260122,"dur":41,"k":"barley"},{"id":"v2s4","v":"Gladiator","t":"Every gladiator fight was a mismatch, on purpose","path":"video2/shorts/04_mismatch.mp4","size":6004183,"dur":37,"k":"mismatch"},{"id":"v2s5","v":"Gladiator","t":"Some gladiators VOLUNTEERED","path":"video2/shorts/05_the_oath.mp4","size":3497730,"dur":20,"k":"volunteer|\\boath\\b"},{"id":"v2s6","v":"Gladiator","t":"Did most gladiators die in the arena?","path":"video2/shorts/06_did_they_die.mp4","size":8354641,"dur":48,"k":"die in the arena|gladiators die|did they die"},{"id":"v2s7","v":"Gladiator","t":"Some Romans drank gladiator blood","path":"video2/shorts/07_gladiator_blood.mp4","size":8267160,"dur":46,"k":"gladiator blood|drank.*blood"},{"id":"v2s8","v":"Gladiator","t":"Gladiators didn't fight in the morning","path":"video2/shorts/08_morning_show.mp4","size":6566803,"dur":39,"k":"morning"},{"id":"v3","v":"Ice Age hunter","t":"What a Day as a \"Caveman\" Was Really Like (18,000 Years Ago)","long":1,"path":"video3/A_Day_in_the_Life_of_an_Ice_Age_Hunter.mp4","size":87863930,"dur":481,"k":"caveman.*really like|ice age hunter|18,?000 years ago","extras":["video3/A_Day_in_the_Life_of_an_Ice_Age_Hunter.srt","video3/UPLOAD_KIT.md","video3/thumbnail_A.jpg","video3/thumbnail_B.jpg","video3/thumbnail_C.jpg"]},{"id":"v3s1","v":"Ice Age hunter","t":"His house was built from MAMMOTH BONES","path":"video3/shorts/01_mammoth_house.mp4","size":8325171,"dur":43,"k":"mammoth.?bone|house.*mammoth"},{"id":"v3s2","v":"Ice Age hunter","t":"Most 'cavemen' didn't live in caves","path":"video3/shorts/02_not_caves.mp4","size":5264996,"dur":28,"k":"live in caves|cavemen didn"},{"id":"v3s3","v":"Ice Age hunter","t":"Ice Age people burned BONES for fuel","path":"video3/shorts/03_bone_fire.mp4","size":5546959,"dur":29,"k":"burn(ed|t)? bones|bone fire|bones for fuel"},{"id":"v3s4","v":"Ice Age hunter","t":"Ice Age people sewed with needles","path":"video3/shorts/04_needles.mp4","size":7402267,"dur":52,"k":"needle"},{"id":"v3s5","v":"Ice Age hunter","t":"Flour, 10,000 years before farming","path":"video3/shorts/05_flour.mp4","size":8944895,"dur":46,"k":"flour"},{"id":"v3s6","v":"Ice Age hunter","t":"14,000 years ago, someone nursed a sick puppy","path":"video3/shorts/06_puppy.mp4","size":6608825,"dur":43,"k":"puppy"},{"id":"v3s7","v":"Ice Age hunter","t":"Why Ice Age people went into deep caves","path":"video3/shorts/07_cave_art.mp4","size":8121203,"dur":52,"k":"deep caves|cave art|cave paint"},{"id":"v3s8","v":"Ice Age hunter","t":"Did Ice Age people really die at 30?","path":"video3/shorts/08_die_at_30.mp4","size":6093495,"dur":46,"k":"die at 30"}]}
+</script>
+
 <script>
 {
 const SEED=JSON.parse(document.getElementById('seed').textContent);
 const SRV='Windsor.ai';
 const PF={yt:{n:'YouTube',c:'var(--yt)'},ig:{n:'Instagram',c:'var(--ig)'},tt:{n:'TikTok',c:'var(--tt)'}};
 const PFS=['tt','ig','yt'];
-// Content library from the repo's upload kits. k = words that identify the piece in a caption or title.
-const LIB=[
- {id:'v1',v:'Ordinary day in Rome',t:'What an Ordinary Day in Ancient Rome Was Really Like',long:1,k:/ordinary day in ancient rome/},
- {id:'v1s1',v:'Ordinary day in Rome',t:'Most Romans weren\'t emperors. Meet Marcus',k:/marcus|weren'?t emperors|ordinary workers/},
- {id:'v1s2',v:'Ordinary day in Rome',t:'Romans washed clothes with urine',k:/urine|laundr|fullonica/},
- {id:'v1s3',v:'Ordinary day in Rome',t:'Garum, the fish sauce',k:/garum|fermented fish/},
- {id:'v1s4',v:'Ordinary day in Rome',t:'The free grain dole',k:/grain dole|free grain|\bdole\b/},
- {id:'v1s5',v:'Ordinary day in Rome',t:'Romans had no soap',k:/\bsoap\b/},
- {id:'v1s6',v:'Ordinary day in Rome',t:'The rigged dinner party',k:/rigged|dinner part/},
- {id:'v1s7',v:'Ordinary day in Rome',t:'The vomitorium myth',k:/vomitor/},
- {id:'v1s8',v:'Ordinary day in Rome',t:'A Roman night',k:/roman night|rome at night|night in rome/},
- {id:'v2',v:'Gladiator',t:'What a Day as a Roman Gladiator Was Really Like',long:1,k:/day as a roman gladiator|gladiator was really like/},
- {id:'v2s1',v:'Gladiator',t:'Thumbs down? Nobody actually knows',k:/thumbs/},
- {id:'v2s2',v:'Gladiator',t:'Gladiator fights had referees',k:/referee/},
- {id:'v2s3',v:'Gladiator',t:'Gladiators were called barley men',k:/barley/},
- {id:'v2s4',v:'Gladiator',t:'Every fight was a mismatch, on purpose',k:/mismatch/},
- {id:'v2s5',v:'Gladiator',t:'Some gladiators volunteered',k:/volunteer|\boath\b/},
- {id:'v2s6',v:'Gladiator',t:'Did most gladiators die in the arena?',k:/die in the arena|gladiators die|did they die/},
- {id:'v2s7',v:'Gladiator',t:'Some Romans drank gladiator blood',k:/gladiator blood|drank.*blood/},
- {id:'v2s8',v:'Gladiator',t:'Gladiators didn\'t fight in the morning',k:/morning/},
- {id:'v3',v:'Ice Age hunter',t:'What a Day as a "Caveman" Was Really Like',long:1,k:/caveman.*really like|ice age hunter|18,?000 years ago/},
- {id:'v3s1',v:'Ice Age hunter',t:'His house was built from mammoth bones',k:/mammoth.?bone|house.*mammoth/},
- {id:'v3s2',v:'Ice Age hunter',t:'Most cavemen didn\'t live in caves',k:/live in caves|cavemen didn/},
- {id:'v3s3',v:'Ice Age hunter',t:'Ice Age people burned bones for fuel',k:/burn(ed|t)? bones|bone fire|bones for fuel/},
- {id:'v3s4',v:'Ice Age hunter',t:'Ice Age people sewed with needles',k:/needle/},
- {id:'v3s5',v:'Ice Age hunter',t:'Flour, 10,000 years before farming',k:/flour/},
- {id:'v3s6',v:'Ice Age hunter',t:'Someone nursed a sick puppy',k:/puppy/},
- {id:'v3s7',v:'Ice Age hunter',t:'Why Ice Age people went into deep caves',k:/deep caves|cave art|cave paint/},
- {id:'v3s8',v:'Ice Age hunter',t:'Did Ice Age people really die at 30?',k:/die at 30/}
-];
+// Content library: generated from the repo by dashboard/build_files.py.
+const FILES=JSON.parse(document.getElementById('files').textContent||'{}');
+const RAW=FILES.raw||'https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/';
+const HSTOP=new Set('about after their there these those which while would could people other where every being really didn wasn weren still first years before'.split(' '));
+const LIB=(FILES.items||[]).map(it=>{const re=it.k?new RegExp(it.k):null;const words=[...new Set((it.t.toLowerCase().match(/[a-z]{5,}/g)||[]).filter(w=>!HSTOP.has(w)))];
+  return{...it,test:low=>re?re.test(low):words.length>0&&words.filter(w=>low.includes(w)).length>=Math.min(2,words.length)}});
 const SERIES=[['Gladiators',/gladiat|arena|colosse/],['Ancient Rome',/\brom(e|an|ans)\b|garum|vomitor|vespasian|pompeii|fullonica|fermented fish/],['Ice Age',/ice age|mammoth|cave ?m[ae]n|prehistor|stone age|paleolith|neanderthal/],['Medieval',/knight|medieval|castle|peasant|middle ages/]];
 const FACTORS=[
  ['Myth-busting hook ("didn\'t", "really", "forget…")',p=>/\b(myth|wrong|actually|really|didn'?t|wasn'?t|weren'?t|never|not|forget|nobody)\b/.test(p.hook)],
@@ -334,7 +331,7 @@ for(const r of SEED.yt)addRaw(nYT(r),Date.parse(SEED.at));
 
 function matchLib(p){
   const low=(p.cap||'').toLowerCase(),isLong=p.kind==='Long video';
-  for(const l of LIB){if(!!l.long!==isLong)continue;if(l.k.test(low))return l.id}
+  for(const l of LIB){if(!!l.long!==isLong)continue;if(l.test(low))return l.id}
   return null;
 }
 function enrich(){
@@ -471,7 +468,7 @@ function at24(p){const h=(p.hist||[]).map(([t,v])=>[(t-p.d)/36e5,v]).filter(([a]
 function paceWeek(pf){const L=shortForm(posts.filter(p=>p.pf===pf));if(!L.length)return 0;const span=Math.max(7,(Date.now()-Math.min(...L.map(p=>+p.d)))/864e5);return L.length/span*7}
 function usedHours(L){return[...new Set(L.filter(p=>p.ht).map(p=>hr(p.d.getHours())))].slice(0,5).join(', ')}
 function bestBlock(L){L=L.filter(p=>p.lift!=null);const g=group(L.filter(p=>p.ht),p=>Math.floor(p.d.getHours()/4));let best=null;for(const[b,a]of g){if(a.length<3)continue;const x=sg(a.map(p=>p.lift));if(!best||x>best.x)best={b,x,n:a.length}}return best}
-function backlog(){const on=new Map();for(const p of posts)if(p.lib){if(!on.has(p.lib))on.set(p.lib,new Set());on.get(p.lib).add(p.pf)}return LIB.map(l=>({...l,on:on.get(l.id)||new Set(),planned:plan.some(x=>x.lib===l.id&&x.status!=='posted')}))}
+function backlog(){const on=new Map();for(const p of posts)if(p.lib){if(!on.has(p.lib))on.set(p.lib,new Set());on.get(p.lib).add(p.pf)}return LIB.map(l=>{const o=on.get(l.id)||new Set();const need=l.long?['yt']:PFS;const auto=need.every(pf=>o.has(pf));const st=fstate[l.id];return{...l,on:o,need,auto,posted:st==='posted'||(st!=='todo'&&auto),planned:plan.some(x=>x.lib===l.id&&x.status!=='posted')}})}
 function coachData(){
   const T={};
   for(const pf of PFS){
@@ -484,7 +481,7 @@ function coachData(){
 }
 const TARGET={tt:{w:10,txt:'1–2 a day'},ig:{w:7,txt:'1 a day'},yt:{w:7,txt:'1 Short a day + 1 long video every 1–2 weeks'}};
 function renderCoach(){
-  const T=coachData(),BL=backlog(),un=BL.filter(l=>!l.long&&l.on.size===0),part=BL.filter(l=>!l.long&&l.on.size>0&&l.on.size<3);
+  const T=coachData(),BL=backlog(),un=BL.filter(l=>!l.long&&!l.posted&&l.on.size===0),part=BL.filter(l=>!l.long&&!l.posted&&l.on.size>0&&l.on.size<3);
   const moves=[];
   const r=ratio('tt','ig');
   if(un.length)moves.push({c:'var(--ink)',b:`You have ${un.length} finished Shorts nobody has seen yet. Ship one every day.`,t:`At 1 a day across all three apps that's ${un.length} days of content already made. Consistency is the biggest lever a new channel has: the apps learn who to show you to only when you keep posting. The Plan tab's auto-fill schedules them for you.`});
@@ -512,7 +509,7 @@ function context(){
     posts:posts.slice(0,60).map(p=>({platform:PF[p.pf].n,kind:p.kind,posted_local:p.d.toLocaleString(),hoursOld:Math.round(p.age*24),title:p.title,seconds:Math.round(p.dur)||null,views:p.views,likes:p.likes,shares:p.shares,saves:p.saves,comments:p.comments,watchedShare:p.wp,vsTypical:p.lift==null?'too new':+p.lift.toFixed(2)})),
     patterns:patterns(settled(posts)).slice(0,8).map(p=>({factor:p.name,lift:+p.x.toFixed(2),postsWith:p.a,postsWithout:p.b})),
     crossPlatformPairs:pairs().map(e=>({title:e.title,views:Object.fromEntries(Object.entries(e.by).map(([k,p])=>[PF[k].n,p.views]))})),
-    backlog:BL.filter(l=>l.on.size<3).map(l=>({id:l.id,title:l.t,fromVideo:l.v,longVideo:!!l.long,alreadyOn:[...l.on].map(pf=>PF[pf].n),alreadyPlanned:l.planned})),
+    backlog:BL.filter(l=>!l.posted).map(l=>({id:l.id,title:l.t,fromVideo:l.v,longVideo:!!l.long,alreadyOn:[...l.on].map(pf=>PF[pf].n),alreadyPlanned:l.planned})),
     calendar:plan.filter(x=>x.status!=='posted').map(x=>({date:x.date,time:x.time,title:x.title,platforms:x.pf}))};
 }
 function parseJSON(t){const m=String(t).match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}}
@@ -564,7 +561,7 @@ function renderPlan(){
 }
 const fmtTime=t=>{const[h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
 async function autofill(){
-  const BL=backlog().filter(l=>!l.long&&l.on.size<3&&!l.planned);
+  const BL=backlog().filter(l=>!l.long&&!l.posted&&l.on.size<3&&!l.planned);
   const T=coachData();const best=['tt','ig','yt'].map(pf=>T[pf].best).filter(Boolean).sort((a,b)=>b.x-a.x)[0];
   const rot=best?[String(best.b*4+2).padStart(2,'0')+':00']:['08:00','13:00','19:00'];
   let n=0,d=new Date();d.setHours(12);
@@ -585,6 +582,29 @@ function renderLibrary(){
     return head+`<tr><td>${l.long?'<b>Long video:</b> ':''}${esc(l.t)}</td>${PFS.map(pf=>`<td class="p">${l.long&&pf!=='yt'?'<span class="miss">n/a</span>':views(l.id,pf)}</td>`).join('')}<td class="note">${l.planned?'Planned':l.long?(l.on.has('yt')?'Live':'Upload'):l.on.size===3?'Done':l.on.size?'Fill gaps':'Ready to post'}</td></tr>`}).join('')}</tbody>`;
 }
 
+// ---------- Files ----------
+let fstate=store.get('uh-files')||{};let folder='todo';
+const mb=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':Math.round(b/1e6)+' MB';
+const mmss=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
+async function setFile(id,st){fstate={...fstate,[id]:st};store.set('uh-files',fstate);renderFiles();if(db)try{await db.doc('files/'+id).set({id,state:st,at:Date.now()})}catch(e){msg('Could not save the move for everyone. It is kept in this browser.')}}
+function renderFiles(){
+  const BL=backlog();const todo=BL.filter(l=>!l.posted),done=BL.filter(l=>l.posted);
+  $('#f-head').textContent=todo.length?`${todo.length} file${todo.length>1?'s':''} ready to post`:'Everything has been posted';
+  $('#folder').innerHTML=[['todo','To post',todo.length],['posted','Posted',done.length]].map(([k,l,n])=>`<button type="button" data-f="${k}" aria-pressed="${folder===k}">${l} (${n})</button>`).join('');
+  const L=folder==='todo'?todo:done;let cur='',h='';
+  for(const l of L){if(l.v!==cur){cur=l.v;h+=`<div class="grp">${esc(l.v)}</div>`}
+    const url=RAW+l.path.split('/').map(encodeURIComponent).join('/');
+    const miss=l.need.filter(pf=>!l.on.has(pf));const plats=l.need.filter(pf=>l.on.has(pf)).map(pf=>`<span class="on" style="color:${PF[pf].c}">✓ ${PF[pf].n}</span>`).join('')+(miss.length?`<span>Needs: ${miss.map(pf=>PF[pf].n).join(', ')}</span>`:'');
+    const ex=(l.extras||[]).filter(p=>!/\.md$/i.test(p)).map(p=>`<a href="${esc(RAW+p.split('/').map(encodeURIComponent).join('/'))}">${esc(p.split('/').pop())}</a>`).join(' · ');
+    const kitp=(l.extras||[]).find(p=>/\.md$/i.test(p));
+    h+=`<div class="file" data-id="${esc(l.id)}"><div><div class="nm">${l.long?'Long video: ':''}${esc(l.t)}</div><div class="meta"><span>${esc(l.path.split('/').pop())}</span><span>${esc(mmss(l.dur))}</span><span>${esc(mb(l.size))}</span>${plats}${l.planned?'<span class="tag">in calendar</span>':''}${fstate[l.id]==='posted'&&!l.auto?'<span class="tag">moved by hand</span>':''}</div>${ex||kitp?`<div class="meta">${ex}${kitp?`${ex?' · ':''}<a href="https://github.com/JobBase33/unfamous-history-media/blob/main/${esc(kitp)}">Upload kit</a>`:''}</div>`:''}</div>
+    <div class="acts"><a class="btnl pri" href="${esc(url)}">Download</a><button type="button" data-copy="${esc(url)}">Copy link</button><button type="button" data-mv="${l.posted?'todo':'posted'}">${l.posted?'Move back':'Mark posted'}</button></div></div>`}
+  $('#flist').innerHTML=h||`<p class="note" style="margin-top:18px">${folder==='todo'?'Nothing left to post. Nice.':'Nothing posted yet.'}</p>`;
+}
+$('#folder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;folder=b.dataset.f;renderFiles()});
+$('#flist').addEventListener('click',async e=>{const c=e.target.closest('button[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied'}catch(err){c.textContent='Copy failed'}setTimeout(()=>c.textContent='Copy link',1500);return}
+  const m=e.target.closest('button[data-mv]');if(m){const id=m.closest('.file').dataset.id;const l=backlog().find(x=>x.id===id);await setFile(id,m.dataset.mv==='todo'?'todo':'posted');if(m.dataset.mv==='todo'&&l&&l.auto)msg('The tracker sees this one live everywhere, so it stays in To post only until you move it again.')}});
+
 // ---------- Posts ----------
 let sortK='d',sortD=-1;
 function renderPosts(){
@@ -595,9 +615,9 @@ function renderPosts(){
 }
 
 // ---------- Shell ----------
-const VIEWS=['overview','trends','coach','plan','library','posts'];
+const VIEWS=['overview','trends','coach','plan','files','library','posts'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}$('#scopebar').style.display=['overview','trends','posts'].includes(v)?'':'none';render(v)}
-function render(v){v=v||location.hash.slice(1)||'overview';if(v==='overview')renderOverview();if(v==='trends')renderTrends();if(v==='coach')renderCoach();if(v==='plan')renderPlan();if(v==='library')renderLibrary();if(v==='posts')renderPosts()}
+function render(v){v=v||location.hash.slice(1)||'overview';if(v==='overview')renderOverview();if(v==='trends')renderTrends();if(v==='coach')renderCoach();if(v==='plan')renderPlan();if(v==='library')renderLibrary();if(v==='files')renderFiles();if(v==='posts')renderPosts()}
 function renderScope(){$('#scope').innerHTML=[['all','All platforms']].concat(PFS.map(pf=>[pf,PF[pf].n])).map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${scope===k}">${k!=='all'?`<span class="dot" style="background:${PF[k].c}"></span>`:''}${l}</button>`).join('');$('#scopenote').textContent=scope==='all'?'Platforms are compared against their own normal, so they can be read together.':''}
 function msg(t){const m=$('#msg');m.textContent=t;m.hidden=!t}
 function stamp(){$('#fresh').textContent='Numbers from Windsor.ai · '+new Date(lastSync).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
@@ -683,6 +703,7 @@ function mergeH(a,b){const m=new Map();for(const h of[...(a||[]),...(b||[])])m.s
       for(const s of ps.docs){const p=s.data();if(!p||!p.pf)continue;const o=P.get(key(p));P.set(key(p),(!o||(p.seen||0)>=(o.seen||0))?{...p,hist:mergeH(o&&o.hist,p.hist)}:{...o,hist:mergeH(o.hist,p.hist)});lastSync=Math.max(lastSync,p.seen||0)}
       const a=await db.doc('meta/acct').get();if(a.exists&&a.data().acct)acct=a.data().acct;
       const pl=await db.collection('plan').get();if(!pl.metadata||!pl.metadata.fromCache||pl.docs.length){const remote=pl.docs.map(s=>s.data());const ids=new Set(remote.map(x=>x.id));const localOnly=plan.filter(x=>!ids.has(x.id));plan=[...remote,...localOnly];for(const x of localOnly){try{await db.doc('plan/'+x.id).set(x)}catch(e){}}store.set('uh-plan',plan)}
+      const fs=await db.collection('files').get();if(fs.docs.length){const o={...fstate};for(const d of fs.docs){const x=d.data();if(x&&x.id)o[x.id]=x.state}fstate=o;store.set('uh-files',fstate)}
       const cp=await db.doc('coach/plan').get();if(cp.exists){try{aiPlan=JSON.parse(cp.data().plan);showPlan(aiPlan)}catch(e){}}
     }catch(e){}
     enrich();stamp();render();
