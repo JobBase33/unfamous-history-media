@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfamous History Posting HQ</title>
+<meta name="claude:search" content="A social media command center for a history video channel posting on YouTube, Instagram and TikTok. It tracks every post and where it went, finds timing, length and topic patterns across platforms, and has a coach that turns those trends into a posting plan and calendar. Like a creator analytics dashboard combined with a content calendar and growth coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--mut:light-dark(#596070,#9aa3b2);--line:light-dark(#e3e6eb,#262b36);--soft:light-dark(#f3f5f8,#161a22);--yt:light-dark(#e6261f,#ff5a52);--ig:light-dark(#c2187a,#ff62b3);--tt:light-dark(#00838f,#25e4de);--acc:light-dark(#0a5cff,#6b97ff);--good:light-dark(#00804a,#3ccf8e);--warn:light-dark(#b35c00,#ffb054)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:#111318;color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:14px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.brand span{color:#9aa3b2;font-weight:600}
+.sync{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:#c9ced8}
+.sync button{background:#fff;color:#111318;border-color:#fff}
+.rail{height:6px;display:grid;grid-template-columns:1fr 1fr 1fr}.rail i:nth-child(1){background:var(--yt)}.rail i:nth-child(2){background:var(--ig)}.rail i:nth-child(3){background:var(--tt)}
+nav{border-bottom:1px solid var(--line);position:relative}
+nav .wrap{display:flex;gap:4px;flex-wrap:nowrap}
+nav a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.bar-scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 4px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;min-height:38px;padding:0 14px;border-radius:9px;background:none;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button .dot{margin-right:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+section.view{display:none;padding-bottom:64px}section.view.on{display:block}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 10px;font-weight:800;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:44px 0 6px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px;font-weight:800}
+.lede{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.note{font-size:14px;color:var(--mut)}
+.grid{display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:22px 0}
+.kpi{border-top:6px solid var(--c,var(--ink));background:var(--soft);padding:16px 18px 18px;border-radius:0 0 14px 14px}
+.kpi .h{font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kpi .big{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-top:6px}
+.kpi dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:10px 0 0;font-size:14px}
+.kpi dt{color:var(--mut)}.kpi dd{margin:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.panel{background:var(--soft);border-radius:16px;padding:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+svg text{fill:var(--mut);font:12px Figtree,system-ui,sans-serif}
+#tl{width:100%;height:340px;display:block}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:22px;background:light-dark(#e6e9ee,#222733);border-radius:6px;position:relative;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:var(--c,var(--acc))}
+.track .mid{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
+.row .v{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.row.weak{opacity:.55}
+.heat{display:grid;grid-template-columns:3.2em repeat(6,minmax(0,1fr));gap:4px;font-size:13px}
+.heat .c{aspect-ratio:1.6;border-radius:6px;display:grid;place-items:center;font-weight:700;background:light-dark(#eceff3,#1d222c);color:var(--mut)}
+.heat .hd{color:var(--mut);text-align:center;font-size:12px;align-self:end}
+.heat .dl{color:var(--mut);align-self:center}
+.pat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.pat:first-child{border-top:0}
+.pat .x{font-size:28px;font-weight:800;min-width:3.2em;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.dn{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:light-dark(#e6e9ee,#232834);color:var(--mut);vertical-align:middle}
+.tag.early{background:light-dark(#fff1de,#3a2a12);color:var(--warn)}
+.tag.firm{background:light-dark(#dff5ea,#123326);color:var(--good)}
+.moves{counter-reset:m;display:grid;gap:12px;margin:18px 0 8px}
+.move{background:var(--soft);border-left:6px solid var(--c,var(--ink));border-radius:0 14px 14px 0;padding:16px 18px}
+.move b{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}
+.coach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cc{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:0 0 14px 14px;padding:16px 18px}
+.cc dt{font-weight:800;margin-top:12px;font-size:14px;color:var(--mut)}
+.cc dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--acc)}
+td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lib td.p{text-align:center;white-space:nowrap}
+.miss{color:var(--mut)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px;color:light-dark(#fff,#0e1116);background:var(--c)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.day{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px}
+.day .d{font-weight:800}.day .d small{display:block;font-weight:500;color:var(--mut)}
+.slot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);margin-bottom:6px}
+.slot .t{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.5em}
+.slot .ti{flex:1 1 14em}
+.slot select{min-height:36px;padding:4px 8px}
+.slot button{min-height:36px;padding:0 10px}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;background:var(--soft);padding:14px;border-radius:14px}
+form.add label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+form.add .wide{grid-column:1/-1}
+.chk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk label{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--ink);font-weight:600;min-height:44px}
+.chk input{min-height:auto;width:20px;height:20px}
+.ai{border:2px solid var(--ink);border-radius:16px;padding:18px;margin-top:16px}
+.ai .out{white-space:pre-wrap}
+.ai ol{padding-left:1.2em}
+.prog{height:10px;border-radius:99px;background:light-dark(#e6e9ee,#232834);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--c,var(--acc))}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.banner{background:light-dark(#fff1de,#3a2a12);color:var(--ink);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.banner[hidden]{display:none}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;font-size:14px}.day{grid-template-columns:1fr}.kpi .big{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Unfamous History <span>Posting HQ</span></div>
+    <div class="sync"><span id="fresh">Snapshot from Windsor.ai</span><button id="refresh" type="button">Refresh numbers</button></div>
+  </div>
+  <div class="rail"><i></i><i></i><i></i></div>
+</header>
+<nav><div class="wrap scroll" id="tabs">
+  <a href="#overview">Overview</a><a href="#trends">Trends</a><a href="#coach">Coach</a><a href="#plan">Plan</a><a href="#library">Library</a><a href="#posts">All posts</a>
+</div></nav>
+<main class="wrap">
+  <div class="banner" id="msg" hidden></div>
+  <div class="bar-scope" id="scopebar"><div class="seg" id="scope" role="group" aria-label="Platform"></div><span class="note" id="scopenote"></span></div>
+
+  <section class="view" id="v-overview">
+    <h1 id="headline">Loading your numbers…</h1>
+    <p class="lede" id="sub"></p>
+    <div class="kpis" id="kpis"></div>
+    <h2>Every post, and where it went</h2>
+    <p class="lede">Each dot is one post. Lines join the same video posted to different platforms. Higher means more views (log scale).</p>
+    <div class="panel"><svg id="tl" role="img" aria-label="Timeline of posts by views"></svg></div>
+    <h2>Best performers so far</h2>
+    <div class="scroll"><table class="stack" id="top"></table></div>
+  </section>
+
+  <section class="view" id="v-trends">
+    <h1 id="t-head">What your numbers are telling you</h1>
+    <p class="lede">Every pattern is measured against each platform's own typical post, so a TikTok and a Reel can be compared fairly. <b>1.0×</b> is your normal; <b>2.0×</b> is double.</p>
+    <div class="mat" id="maturity"></div>
+    <h2>Hidden patterns</h2>
+    <p class="lede">The tracker tests every post against these factors and ranks the biggest differences. Early signals firm up as posts add up.</p>
+    <div class="panel" id="patterns"></div>
+    <div class="two">
+      <div><h2>When you post</h2><p class="lede">Views versus your typical, by day and time (your local time). Hover a square for how many posts it's based on.</p><div class="panel"><div class="heat" id="heat"></div></div></div>
+      <div><h2>How long they watch</h2><p class="lede">Average share of each video watched, by platform and length.</p><div class="panel rows" id="ret"></div></div>
+    </div>
+    <div class="two">
+      <div><h2>Topics</h2><p class="lede">Which eras and subjects pull above your normal.</p><div class="panel rows" id="topics"></div></div>
+      <div><h2>Video length</h2><p class="lede">Views versus typical by length.</p><div class="panel rows" id="lens"></div></div>
+    </div>
+    <h2>Same video, different platform</h2>
+    <p class="lede">Your cross-posts side by side. This shows where each kind of story does best.</p>
+    <div class="scroll"><table class="stack" id="pairs"></table></div>
+    <h2>First-day speed</h2>
+    <p class="lede" id="vel-l">Every refresh saves a snapshot of each post's views, so the tracker can measure how fast a post takes off. Platforms decide early whether to push a video, so the first day matters most.</p>
+    <div class="panel rows" id="vel"></div>
+  </section>
+
+  <section class="view" id="v-coach">
+    <h1 id="c-head">Your next moves</h1>
+    <p class="lede">Built from your own numbers. When there isn't enough data yet, the coach says so and gives you a test to run instead of a guess.</p>
+    <div class="moves" id="moves"></div>
+    <h2>Platform by platform</h2>
+    <div class="coach" id="cards"></div>
+    <div class="ai" id="aibox">
+      <h3>Two-week game plan</h3>
+      <p class="note" id="ai-note">The coach reads every number on this page, your unposted backlog and your calendar, then writes a day-by-day plan you can drop into the Plan tab.</p>
+      <div class="tools"><button class="pri" id="mkplan" type="button">Build my 2-week plan</button><button id="addplan" type="button" hidden>Add these to my calendar</button></div>
+      <div id="aiout"></div>
+      <h3 style="margin-top:20px">Ask the coach</h3>
+      <form id="ask" class="tools"><input id="q" style="flex:1 1 18em" placeholder="Should I post the gladiator Shorts before the Ice Age ones?" aria-label="Question for the coach"><button type="submit">Ask</button></form>
+      <div id="ans" class="out"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-plan">
+    <h1>Posting calendar</h1>
+    <p class="lede" id="plan-l">What goes out, where and when. Auto-fill uses your unposted Shorts and rotates posting times so the tracker can learn your best window, then sticks to the winner once it's clear.</p>
+    <div class="tools"><button class="pri" id="autofill" type="button">Auto-fill next 7 days</button><span class="note" id="plan-st"></span></div>
+    <form class="add" id="addf">
+      <label class="wide">What<input id="f-title" required placeholder="Gladiators were called barley men" list="libl"></label>
+      <datalist id="libl"></datalist>
+      <label>Date<input type="date" id="f-date" required></label>
+      <label>Time<input type="time" id="f-time" required value="13:00"></label>
+      <div class="chk wide" role="group" aria-label="Platforms"><label><input type="checkbox" value="tt" checked> TikTok</label><label><input type="checkbox" value="ig" checked> Instagram</label><label><input type="checkbox" value="yt" checked> YouTube</label></div>
+      <button class="pri" type="submit">Add to calendar</button>
+    </form>
+    <div id="cal"></div>
+  </section>
+
+  <section class="view" id="v-library">
+    <h1 id="l-head">Your content library</h1>
+    <p class="lede">Everything in your upload kits, and which platforms each piece is already on. Empty cells are free posts waiting to happen.</p>
+    <div class="kpis" id="lk"></div>
+    <div class="scroll"><table class="lib" id="lib"></table></div>
+  </section>
+
+  <section class="view" id="v-posts">
+    <h1>Every post</h1>
+    <div class="tools"><input id="srch" type="search" placeholder="Search captions" aria-label="Search posts" style="flex:1 1 16em"></div>
+    <div class="scroll"><table class="stack" id="all"></table></div>
+    <p class="note">Views are lifetime counts from the latest refresh. The tracker keeps every post it has ever seen, even after it ages out of Windsor.ai's 30-day window.</p>
+  </section>
+</main>
+
+<script id="seed" type="application/json">
+{"at":"2026-12-14T15:24:35Z",
+"acct":{"yt":{"followers":5,"label":"subscribers"},"ig":{"followers":1,"label":"followers"},"tt":{"followers":2,"label":"followers"}},
+"ig":[{"timestamp":"2026-12-14T15:11:27+0000","media_id":"18126324683600543","media_type":"REELS","media_product_type":"REELS","media_caption":"Garum was fish left to ferment in salt for weeks, then strained into a salty sauce. Romans put it on almost everything 🐟\n\n#ancientrome #foodhistory #history","media_permalink":"https://www.instagram.com/reel/Dg7vq-uuUr-/","media_reach":0,"media_views":0,"media_like_count":1,"media_comments_count":0,"media_shares":0,"media_saved":0,"media_reel_avg_watch_time":0,"media_reel_skip_rate":0},
+{"timestamp":"2026-12-14T14:14:22+0000","media_id":"18124427797967406","media_type":"REELS","media_product_type":"REELS","media_caption":"Forget emperors and gladiators. Most people in Rome around 100 AD were ordinary workers renting a room in a crowded apartment block. This is Marcus 👋\n\n#ancientrome #history #romanempire #dayinthelife","media_permalink":"https://www.instagram.com/reel/Dg7pIzTsiYD/","media_reach":4,"media_views":9,"media_like_count":1,"media_comments_count":0,"media_shares":0,"media_saved":0,"media_reel_avg_watch_time":39543,"media_reel_skip_rate":0.4},
+{"timestamp":"2026-12-14T00:36:49+0000","media_id":"18361079929168061","media_type":"REELS","media_product_type":"REELS","media_caption":"Romans really did wash their clothes with urine. Laundries (fullonicae) collected it in pots on the street, and Emperor Vespasian even put a tax on it 💰 (Suetonius, Vespasian 23)\n\nFull video: What an Ordinary Day in Ancient Rome Was Really Like 👉 https://www.youtube.com/watch?v=MCX-eWVRMOQ\n\n#ancientrome #history #shorts #funfacts #historyfacts","media_permalink":"https://www.instagram.com/reel/Dg6Lb2NuFhM/","media_reach":119,"media_views":142,"media_like_count":3,"media_comments_count":0,"media_shares":0,"media_saved":0,"media_reel_avg_watch_time":10817,"media_reel_skip_rate":0.437}],
+"tt":[{"video_id":"7719176937461058847","video_create_datetime":"2026-12-14T15:09:18","video_caption":"Garum was fish left to ferment in salt for weeks, then strained into a salty sauce. Romans put it on almost everything 🐟 #ancientrome #foodhistory #history #shorts","video_duration":44.034,"video_views_count":36,"video_likes":2,"video_comments":0,"video_shares":0,"video_favorites":0,"video_average_time_watched":16,"video_full_watched_rate":0.1818,"video_new_followers":0,"video_share_url":"https://www.tiktok.com/@unfamous.history/video/7719176937461058847"},
+{"video_id":"7719161125064936735","video_create_datetime":"2026-12-14T14:07:51","video_caption":"Forget emperors and gladiators. Most people in Rome around 100 AD were ordinary workers renting a room in a crowded apartment block. This is Marcus 👋 #ancientrome #history #romanempire #dayinthelife #","video_duration":43.234,"video_views_count":179,"video_likes":9,"video_comments":0,"video_shares":5,"video_favorites":1,"video_average_time_watched":15.65,"video_full_watched_rate":0.2584,"video_new_followers":1,"video_share_url":"https://www.tiktok.com/@unfamous.history/video/7719161125064936735"},
+{"video_id":"7718952786011966733","video_create_datetime":"2026-12-14T00:39:19","video_caption":"Romans really did wash their clothes with urine. Laundries (fullonicae) collected it in pots on the street, and Emperor Vespasian even put a tax on it 💰 (Suetonius, Vespasian 23) Full video: \"What an Ordinary Day in Ancient Rome Was Really Like\" on YouTube #ancientrome #history #shorts #romanempire #funfacts ","video_duration":40.406,"video_views_count":506,"video_likes":36,"video_comments":0,"video_shares":0,"video_favorites":1,"video_average_time_watched":12.97,"video_full_watched_rate":0.1566,"video_new_followers":1,"video_share_url":"https://www.tiktok.com/@unfamous.history/video/7718952786011966733"}],
+"yt":[{"video":"MCX-eWVRMOQ","video_title":"What an Ordinary Day in Ancient Rome Was Really Like","published_at":"2026-12-14T00:21:06Z","video_length":"0:09:04","video_view_count":10,"video_like_count":4,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=MCX-eWVRMOQ"},
+{"video":"P-Gzpjbark4","video_title":"Fermented Fish","published_at":"2026-12-14T15:12:25Z","video_length":"0:00:45","video_view_count":0,"video_like_count":0,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=P-Gzpjbark4"},
+{"video":"NaUaipJEaNc","video_title":"Most Romans Weren't Emperors. Meet Marcus","published_at":"2026-12-14T14:06:08Z","video_length":"0:00:44","video_view_count":0,"video_like_count":0,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=NaUaipJEaNc"},
+{"video":"pSnlWqiGdAE","video_title":"What a Day as a Roman Gladiator Was Really Like","published_at":"2026-12-14T14:00:01Z","video_length":"0:06:53","video_view_count":1,"video_like_count":1,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=pSnlWqiGdAE"},
+{"video":"7BmeGxzH3PM","video_title":"Romans really did wash their clothes with urine. #history #romanempire #funfacts #historyfacts","published_at":"2026-12-14T00:54:03Z","video_length":"0:00:38","video_view_count":245,"video_like_count":7,"video_comment_count":0,"videourl":"https://www.youtube.com/watch?v=7BmeGxzH3PM"}]}
+</script>
+
+<script>
+{
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+const SRV='Windsor.ai';
+const PF={yt:{n:'YouTube',c:'var(--yt)'},ig:{n:'Instagram',c:'var(--ig)'},tt:{n:'TikTok',c:'var(--tt)'}};
+const PFS=['tt','ig','yt'];
+// Content library from the repo's upload kits. k = words that identify the piece in a caption or title.
+const LIB=[
+ {id:'v1',v:'Ordinary day in Rome',t:'What an Ordinary Day in Ancient Rome Was Really Like',long:1,k:/ordinary day in ancient rome/},
+ {id:'v1s1',v:'Ordinary day in Rome',t:'Most Romans weren\'t emperors. Meet Marcus',k:/marcus|weren'?t emperors|ordinary workers/},
+ {id:'v1s2',v:'Ordinary day in Rome',t:'Romans washed clothes with urine',k:/urine|laundr|fullonica/},
+ {id:'v1s3',v:'Ordinary day in Rome',t:'Garum, the fish sauce',k:/garum|fermented fish/},
+ {id:'v1s4',v:'Ordinary day in Rome',t:'The free grain dole',k:/grain dole|free grain|\bdole\b/},
+ {id:'v1s5',v:'Ordinary day in Rome',t:'Romans had no soap',k:/\bsoap\b/},
+ {id:'v1s6',v:'Ordinary day in Rome',t:'The rigged dinner party',k:/rigged|dinner part/},
+ {id:'v1s7',v:'Ordinary day in Rome',t:'The vomitorium myth',k:/vomitor/},
+ {id:'v1s8',v:'Ordinary day in Rome',t:'A Roman night',k:/roman night|rome at night|night in rome/},
+ {id:'v2',v:'Gladiator',t:'What a Day as a Roman Gladiator Was Really Like',long:1,k:/day as a roman gladiator|gladiator was really like/},
+ {id:'v2s1',v:'Gladiator',t:'Thumbs down? Nobody actually knows',k:/thumbs/},
+ {id:'v2s2',v:'Gladiator',t:'Gladiator fights had referees',k:/referee/},
+ {id:'v2s3',v:'Gladiator',t:'Gladiators were called barley men',k:/barley/},
+ {id:'v2s4',v:'Gladiator',t:'Every fight was a mismatch, on purpose',k:/mismatch/},
+ {id:'v2s5',v:'Gladiator',t:'Some gladiators volunteered',k:/volunteer|\boath\b/},
+ {id:'v2s6',v:'Gladiator',t:'Did most gladiators die in the arena?',k:/die in the arena|gladiators die|did they die/},
+ {id:'v2s7',v:'Gladiator',t:'Some Romans drank gladiator blood',k:/gladiator blood|drank.*blood/},
+ {id:'v2s8',v:'Gladiator',t:'Gladiators didn\'t fight in the morning',k:/morning/},
+ {id:'v3',v:'Ice Age hunter',t:'What a Day as a "Caveman" Was Really Like',long:1,k:/caveman.*really like|ice age hunter|18,?000 years ago/},
+ {id:'v3s1',v:'Ice Age hunter',t:'His house was built from mammoth bones',k:/mammoth.?bone|house.*mammoth/},
+ {id:'v3s2',v:'Ice Age hunter',t:'Most cavemen didn\'t live in caves',k:/live in caves|cavemen didn/},
+ {id:'v3s3',v:'Ice Age hunter',t:'Ice Age people burned bones for fuel',k:/burn(ed|t)? bones|bone fire|bones for fuel/},
+ {id:'v3s4',v:'Ice Age hunter',t:'Ice Age people sewed with needles',k:/needle/},
+ {id:'v3s5',v:'Ice Age hunter',t:'Flour, 10,000 years before farming',k:/flour/},
+ {id:'v3s6',v:'Ice Age hunter',t:'Someone nursed a sick puppy',k:/puppy/},
+ {id:'v3s7',v:'Ice Age hunter',t:'Why Ice Age people went into deep caves',k:/deep caves|cave art|cave paint/},
+ {id:'v3s8',v:'Ice Age hunter',t:'Did Ice Age people really die at 30?',k:/die at 30/}
+];
+const SERIES=[['Gladiators',/gladiat|arena|colosse/],['Ancient Rome',/\brom(e|an|ans)\b|garum|vomitor|vespasian|pompeii|fullonica|fermented fish/],['Ice Age',/ice age|mammoth|cave ?m[ae]n|prehistor|stone age|paleolith|neanderthal/],['Medieval',/knight|medieval|castle|peasant|middle ages/]];
+const FACTORS=[
+ ['Myth-busting hook ("didn\'t", "really", "forget…")',p=>/\b(myth|wrong|actually|really|didn'?t|wasn'?t|weren'?t|never|not|forget|nobody)\b/.test(p.hook)],
+ ['Gross or shocking detail (urine, blood, rot…)',p=>/urine|\bpee\b|vomit|blood|poop|toilet|\brot|ferment|smell|sewer|lice|\bdie\b|dead|death/.test(p.low)],
+ ['Meets a character ("This is Marcus")',p=>/this is [a-z]+|meet [a-z]+|\btam\b|\bmarcus\b/.test(p.low)],
+ ['Number in the hook',p=>/\d/.test(p.hook)],
+ ['Question as the hook',p=>p.hook.includes('?')],
+ ['Caption points to the full video',p=>/full video/.test(p.low)],
+ ['Posted on a weekend',p=>p.d&&(p.d.getDay()===0||p.d.getDay()===6)],
+ ['Posted in the evening (6pm–midnight)',p=>p.ht&&p.d.getHours()>=18],
+ ['Posted in the morning (5am–noon)',p=>p.ht&&p.d.getHours()>=5&&p.d.getHours()<12],
+ ['Another post went out on the same platform within 3 hours',p=>p.crowd],
+ ['Under 35 seconds',p=>p.dur>0&&p.dur<35]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+const fmt=n=>{n=Math.round(n||0);return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n)};
+const pct=x=>x==null||!isFinite(x)?'–':Math.round(x*100)+'%';
+const mult=x=>!x||!isFinite(x)?'–':(x>=10?Math.round(x):x.toFixed(1))+'×';
+const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const sg=a=>geo([...a,1,1]);// pulls small samples toward 1x (your normal)
+const geo=a=>a.length?Math.exp(a.reduce((s,x)=>s+Math.log(Math.max(x,.05)),0)/a.length):0;
+const sum=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x),0);
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const BLOCKS=['12–4a','4–8a','8a–12','12–4p','4–8p','8p–12'];
+const hr=h=>{const a=h%12||12;return a+(h<12?'am':'pm')};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const store=window.localStorage?{get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}}:{get(){return null},set(){}};
+
+function parseT(s){
+  if(!s)return{d:null,ht:false};s=String(s).trim();
+  if(/^\d{4}-\d\d-\d\d$/.test(s)){const[y,m,d]=s.split('-').map(Number);return{d:new Date(y,m-1,d,12),ht:false}}
+  s=s.replace(' ','T').replace(/([+-]\d\d)(\d\d)$/,'$1:$2');
+  if(!/(Z|[+-]\d\d:\d\d)$/.test(s))s+='Z';
+  const d=new Date(s);return{d:isNaN(d)?null:d,ht:!isNaN(d)};
+}
+function parseDur(v){
+  if(v==null||v==='')return 0;if(typeof v==='number')return v;v=String(v);
+  const m=v.match(/^PT?(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?$/i);if(m)return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
+  const p=v.split(':').map(Number);if(p.length>1&&p.every(isFinite))return p.reduce((s,x)=>s*60+x,0);return num(v);
+}
+const firstLine=s=>String(s||'').split('\n')[0].replace(/#\S+/g,'').replace(/\s+/g,' ').trim();
+function nIG(r){const v=num(r.media_views)||num(r.media_reach);return{pf:'ig',id:String(r.media_id),t:r.timestamp||r.date,cap:r.media_caption||'',url:r.media_permalink||'',kind:/REEL/.test(r.media_product_type||r.media_type||'')?'Reel':String(r.media_type||'Post').toLowerCase(),dur:0,views:v,likes:num(r.media_like_count),comments:num(r.media_comments_count),shares:num(r.media_shares),saves:num(r.media_saved),avgW:num(r.media_reel_avg_watch_time)/1000,skip:v>0&&r.media_reel_skip_rate!=null?num(r.media_reel_skip_rate):null,comp:null,fol:null}}
+function nTT(r){return{pf:'tt',id:String(r.video_id),t:r.video_create_datetime||r.date,cap:r.video_caption||'',url:String(r.video_share_url||'').split('?')[0],kind:'Video',dur:num(r.video_duration),views:num(r.video_views_count),likes:num(r.video_likes),comments:num(r.video_comments),shares:num(r.video_shares),saves:num(r.video_favorites),avgW:num(r.video_average_time_watched),comp:r.video_full_watched_rate==null?null:num(r.video_full_watched_rate),skip:null,fol:r.video_new_followers==null?null:num(r.video_new_followers)}}
+function nYT(r){const dur=parseDur(r.video_length);const ct=String(r.creator_content_type||'');return{pf:'yt',id:String(r.video),t:r.published_at||r.date,cap:r.video_title||'',url:r.videourl||('https://www.youtube.com/watch?v='+r.video),kind:ct==='shorts'||(dur>0&&dur<=180)?'Short':'Long video',dur,views:num(r.video_view_count??r.views),likes:num(r.video_like_count??r.likes),comments:num(r.video_comment_count??r.comments),shares:num(r.shares),saves:0,avgW:num(r.average_view_duration),comp:r.average_view_percentage==null?null:num(r.average_view_percentage)/100,skip:null,fol:r.subscribers_gained==null?null:num(r.subscribers_gained)}}
+
+let P=new Map(); // key -> raw post (stored form)
+let acct=SEED.acct;
+let posts=[]; // enriched
+let scope=store.get('uh-scope')||'all';
+let plan=[]; let db=null; let lastSync=Date.parse(SEED.at);
+
+function key(p){return p.pf+'_'+p.id}
+function addRaw(p,at){
+  const k=key(p),o=P.get(k);
+  const hist=(o&&o.hist?o.hist.slice():[]);
+  if(!hist.length||hist[hist.length-1][0]<at)hist.push([at,p.views]);
+  while(hist.length>40)hist.splice(1,1);
+  if(o&&(o.seen||0)>at){P.set(k,{...p,...o,hist});return}
+  P.set(k,{...p,seen:at,hist});
+}
+for(const r of SEED.ig)addRaw(nIG(r),Date.parse(SEED.at));
+for(const r of SEED.tt)addRaw(nTT(r),Date.parse(SEED.at));
+for(const r of SEED.yt)addRaw(nYT(r),Date.parse(SEED.at));
+
+function matchLib(p){
+  const low=(p.cap||'').toLowerCase(),isLong=p.kind==='Long video';
+  for(const l of LIB){if(!!l.long!==isLong)continue;if(l.k.test(low))return l.id}
+  return null;
+}
+function enrich(){
+  const now=Date.now();
+  posts=[...P.values()].map(r=>{
+    const{d,ht}=parseT(r.t);const low=(r.cap||'').toLowerCase();
+    const hook=(firstLine(r.cap).split(/(?<=[.!?])\s/)[0]||'').toLowerCase();
+    const title=firstLine(r.cap).replace(/\s*Full video:.*$/i,'').slice(0,110)||'(no caption)';
+    const ser=(SERIES.find(s=>s[1].test(low))||['Other'])[0];
+    const eng=r.views?(r.likes+r.comments+r.shares+r.saves)/r.views:null;
+    const wp=r.comp!=null&&r.pf==='yt'?r.comp:(r.dur&&r.avgW?Math.min(1.5,r.avgW/r.dur):null);
+    return{...r,d,ht,low,hook,title,ser,eng,wp,age:d?(now-d)/864e5:0,lib:matchLib(r)};
+  }).filter(p=>p.d).sort((a,b)=>b.d-a.d);
+  for(const pf of PFS){
+    const L=posts.filter(p=>p.pf===pf&&p.kind!=='Long video');
+    const set=L.filter(p=>p.age>=.5),mature=L.filter(p=>p.age>=2);const base=Math.max(1,med((mature.length>=3?mature:set).map(p=>p.views)));
+    for(const p of L){p.lift=p.age>=.5?p.views/base:null;p.crowd=L.some(q=>q!==p&&Math.abs(q.d-p.d)<3*36e5)}
+    const LL=posts.filter(p=>p.pf===pf&&p.kind==='Long video');const lb=med(LL.map(p=>p.views))||1;
+    for(const p of LL){p.lift=p.age>=.5?p.views/Math.max(1,lb):null;p.crowd=false}
+  }
+}
+const inScope=()=>posts.filter(p=>scope==='all'||p.pf===scope);
+const shortForm=L=>L.filter(p=>p.kind!=='Long video');
+const settled=L=>shortForm(L).filter(p=>p.lift!=null);
+
+// ---------- Overview ----------
+function pairs(){
+  const g=new Map();
+  for(const p of posts){const k=p.lib||('c:'+p.low.replace(/[^a-z ]/g,'').slice(0,40));if(!g.has(k))g.set(k,{k,title:p.title,lib:p.lib,by:{}});const e=g.get(k);if(!e.by[p.pf]||e.by[p.pf].views<p.views)e.by[p.pf]=p}
+  return[...g.values()].filter(e=>Object.keys(e.by).length>1);
+}
+function ratio(a,b){
+  const R=pairs().filter(e=>e.by[a]&&e.by[b]&&e.by[a].kind!=='Long video'&&e.by[a].age>.25&&e.by[b].age>.25&&(e.by[a].views+e.by[b].views)>20);
+  if(!R.length)return null;return{x:geo(R.map(e=>Math.max(e.by[a].views,1)/Math.max(e.by[b].views,1))),n:R.length};
+}
+function headline(){
+  const L=inScope(),tot=sum(L,p=>p.views);
+  if(scope==='all'){
+    const best=PFS.map(pf=>({pf,v:sum(posts.filter(p=>p.pf===pf),p=>p.views)})).sort((a,b)=>b.v-a.v);
+    const r=ratio(best[0].pf,best[2].pf);
+    if(r&&r.x>=1.5)return[`${PF[best[0].pf].n} is getting ${mult(r.x)} the views ${PF[best[2].pf].n} gets on the same Shorts`,`${fmt(tot)} views across ${L.length} posts so far. ${PF[best[0].pf].n} has ${Math.round(best[0].v/Math.max(tot,1)*100)}% of them.`];
+    return[`${fmt(tot)} views across ${L.length} posts`,`Split: ${best.map(b=>PF[b.pf].n+' '+fmt(b.v)).join(', ')}.`];
+  }
+  const S=shortForm(L);const top=[...S].sort((a,b)=>b.views-a.views)[0];
+  if(!L.length)return[`No ${PF[scope].n} posts yet`,''];
+  return[`${PF[scope].n}: ${fmt(tot)} views from ${L.length} posts`,top?`Top short: “${top.title.slice(0,70)}” with ${fmt(top.views)} views.`:''];
+}
+function renderOverview(){
+  const[h,s]=headline();$('#headline').textContent=h;$('#sub').textContent=s;
+  const cards=(scope==='all'?PFS:[scope]).map(pf=>{
+    const L=posts.filter(p=>p.pf===pf),S=shortForm(L),v=sum(L,p=>p.views);
+    const eng=sum(L,p=>p.views)?sum(L,p=>p.likes+p.comments+p.shares+p.saves)/sum(L,p=>p.views):null;
+    const wps=S.filter(p=>p.wp!=null&&p.views>0).map(p=>p.wp);
+    const a=acct[pf]||{};
+    return`<div class="kpi" style="--c:${PF[pf].c}"><div class="h"><span>${PF[pf].n}</span><span class="note">${a.followers!=null?esc(fmt(a.followers))+' '+esc(a.followers===1?a.label.replace(/s$/,''):a.label):''}</span></div>
+    <div class="big">${esc(fmt(v))}</div><div class="note">views</div>
+    <dl><dt>Posts</dt><dd>${L.length}${L.length!==S.length?` (${L.length-S.length} long)`:''}</dd><dt>Typical short</dt><dd>${S.some(p=>p.lift!=null)?esc(fmt(med(S.filter(p=>p.lift!=null).map(p=>p.views))))+' views':'too new'}</dd><dt>Engagement</dt><dd>${pct(eng)}</dd><dt>Watched (avg)</dt><dd>${wps.length?pct(wps.reduce((a,b)=>a+b,0)/wps.length):'–'}</dd></dl></div>`}).join('');
+  $('#kpis').innerHTML=cards;
+  const T=[...inScope()].sort((a,b)=>b.views-a.views).slice(0,6);
+  $('#top').innerHTML=`<thead><tr><th>Platform</th><th>Post</th><th>Posted</th><th class="n">Views</th><th class="n">vs typical</th></tr></thead><tbody>${T.map(p=>`<tr><td><span class="pill" style="--c:${PF[p.pf].c}">${PF[p.pf].n}</span></td><td>${safeUrl(p.url)?`<a href="${esc(p.url)}">${esc(p.title)}</a>`:esc(p.title)}<div class="note">${esc(p.kind)}${p.dur?' · '+Math.round(p.dur)+'s':''}</div></td><td>${esc(when(p))}</td><td class="n">${esc(fmt(p.views))}</td><td class="n">${p.lift==null?'<span class="note">new</span>':mult(p.lift)}</td></tr>`).join('')}</tbody>`;
+  drawTL();
+}
+function when(p){return p.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+(p.ht?', '+p.d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'')}
+function drawTL(){
+  const svg=$('#tl');const W=svg.clientWidth||700,H=340,m={l:46,r:16,t:16,b:30};
+  const L=inScope();if(!L.length){svg.innerHTML='';return}
+  const t0=Math.min(...L.map(p=>+p.d)),t1=Math.max(Date.now(),...L.map(p=>+p.d));const pad=(t1-t0)*.04+36e5;
+  const x=t=>m.l+(t-(t0-pad))/((t1+pad)-(t0-pad))*(W-m.l-m.r);
+  const vmax=Math.max(10,...L.map(p=>p.views));const y=v=>H-m.b-Math.log10(v+1)/Math.log10(vmax+1)*(H-m.t-m.b);
+  let g='';
+  for(const v of[0,10,100,1e3,1e4,1e5,1e6].filter(v=>v<=vmax*1.2)){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  const span=(t1-t0)/864e5,n=Math.max(2,Math.min(7,Math.floor(W/110)));
+  for(let i=0;i<=n;i++){const t=t0-pad+(t1-t0+2*pad)*i/n;const d=new Date(t);g+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${esc(span<3?d.toLocaleTimeString(undefined,{hour:'numeric'})+(i===0||new Date(t-(t1-t0+2*pad)/n).getDate()!==d.getDate()?' '+d.toLocaleDateString(undefined,{weekday:'short'}):''):d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</text>`}
+  if(scope==='all')for(const e of pairs()){const ps=Object.values(e.by).sort((a,b)=>a.d-b.d);g+=`<polyline fill="none" stroke="currentColor" opacity=".25" stroke-width="2" points="${ps.map(p=>x(+p.d)+','+y(p.views)).join(' ')}"/>`}
+  for(const p of L){g+=`<circle cx="${x(+p.d)}" cy="${y(p.views)}" r="${p.kind==='Long video'?9:7}" fill="${PF[p.pf].c}" stroke="var(--bg)" stroke-width="2"><title>${esc(PF[p.pf].n+' · '+p.title+' · '+fmt(p.views)+' views')}</title></circle>`}
+  const lab=[...L].sort((a,b)=>b.views-a.views).slice(0,W>500?3:1);
+  for(const p of lab){const tx=x(+p.d),right=tx>W*.6;g+=`<text x="${tx+(right?-12:12)}" y="${y(p.views)+4}" text-anchor="${right?'end':'start'}" style="fill:var(--ink);font-weight:700">${esc(p.title.slice(0,W>700?42:24)+(p.title.length>(W>700?42:24)?'…':''))}</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+
+// ---------- Trends ----------
+function conf(n){return n>=8?'<span class="tag firm">solid</span>':n>=4?'<span class="tag">building</span>':'<span class="tag early">early signal</span>'}
+function barRows(items,cvar){
+  if(!items.length)return'<p class="note">Not enough posts yet. This fills in as you post.</p>';
+  const mx=Math.max(2,...items.map(i=>i.x||0));
+  return items.map(i=>`<div class="row ${i.n<2?'weak':''}"><div class="lab" title="${esc(i.k)}">${esc(i.k)} <span class="note">(${i.n})</span></div><div class="track"><div class="fill" style="width:${Math.min(100,(i.x||0)/mx*100)}%;--c:${i.c||cvar||'var(--acc)'}"></div><div class="mid" style="left:${1/mx*100}%"></div></div><div class="v">${i.lab??mult(i.x)}</div></div>`).join('');
+}
+function group(L,f){const g=new Map();for(const p of L){const k=f(p);if(k==null)continue;if(!g.has(k))g.set(k,[]);g.get(k).push(p)}return g}
+function patterns(L){
+  const out=[];
+  const tests=[...FACTORS];
+  // keyword factors: words used in 2+ posts
+  const wc=new Map();for(const p of L){for(const w of new Set(p.hook.match(/[a-z]{5,}/g)||[])){if(STOP.has(w))continue;wc.set(w,(wc.get(w)||0)+1)}}
+  for(const[w,c]of wc)if(c>=2&&c<L.length)tests.push([`Hook mentions “${w}”`,p=>p.hook.includes(w)]);
+  for(const[name,f]of tests){
+    const a=L.filter(p=>{try{return f(p)}catch(e){return false}}),b=L.filter(p=>!a.includes(p));
+    if(a.length<1||b.length<1)continue;
+    const x=sg(a.map(p=>p.lift))/sg(b.map(p=>p.lift));const n=Math.min(a.length,b.length);
+    if(!isFinite(x)||Math.abs(Math.log(x))<.07)continue;out.push({name,x,a:a.length,b:b.length,n,sig:a.map(p=>key(p)).sort().join(),score:Math.abs(Math.log(x))*Math.sqrt(n)});
+  }
+  const seen=new Set();return out.sort((p,q)=>q.score-p.score).filter(p=>!seen.has(p.sig)&&seen.add(p.sig));
+}
+const STOP=new Set('about after again their there these those which while would could people other where every being really didn wasn weren still first ancient history video shorts years'.split(' '));
+function renderTrends(){
+  const L=settled(inScope());
+  $('#maturity').innerHTML=(scope==='all'?PFS:[scope]).map(pf=>{const n=shortForm(posts.filter(p=>p.pf===pf)).length;return`<div><div class="h" style="display:flex;justify-content:space-between;font-weight:700"><span><span class="dot" style="background:${PF[pf].c}"></span> ${PF[pf].n}</span><span class="note">${n} of 30 posts</span></div><div class="prog" style="--c:${PF[pf].c}"><i style="width:${Math.min(100,n/30*100)}%"></i></div></div>`}).join('')+`<p class="note" style="grid-column:1/-1;margin:0">Posts join the trend math once they're 12 hours old. Patterns become dependable around 30 short posts per platform. Until then, treat them as tests to run, not rules.</p>`;
+  const pat=patterns(L).slice(0,8);
+  $('#patterns').innerHTML=pat.length?pat.map(p=>`<div class="pat"><div class="x ${p.x>=1?'up':'dn'}">${mult(p.x)}</div><div><b>${esc(p.name)}</b> ${conf(p.n)}<div class="note">${p.x>=1?'More':'Fewer'} views than your other posts${p.x>=1?'':` (${Math.round((1-p.x)*100)}% lower)`}. Based on ${p.a} post${p.a>1?'s':''} with it vs ${p.b} without.</div></div></div>`).join(''):'<p class="note">Post a few more Shorts and the tracker will start ranking what works.</p>';
+  // heat
+  const cell=new Map();for(const p of L.filter(p=>p.ht)){const k=p.d.getDay()+'-'+Math.floor(p.d.getHours()/4);if(!cell.has(k))cell.set(k,[]);cell.get(k).push(p.lift)}
+  let h='<div></div>'+BLOCKS.map(b=>`<div class="hd">${b}</div>`).join('');
+  for(let d=0;d<7;d++){h+=`<div class="dl">${DOW[d]}</div>`;for(let b=0;b<6;b++){const a=cell.get(d+'-'+b);if(!a){h+='<div class="c" aria-label="no posts"></div>';continue}const x=sg(a);const s=Math.max(.15,Math.min(1,Math.abs(Math.log2(x))/2));const col=x>=1?`color-mix(in srgb,var(--good) ${Math.round(s*100)}%,transparent)`:`color-mix(in srgb,var(--warn) ${Math.round(s*100)}%,transparent)`;h+=`<div class="c" style="background:${col};color:var(--ink)" title="${esc(DOW[d]+' '+BLOCKS[b]+': '+mult(x)+' typical, '+a.length+' posts')}">${mult(x)}</div>`}}
+  $('#heat').innerHTML=h;
+  // retention
+  const R=[];for(const pf of(scope==='all'?PFS:[scope])){const S=shortForm(posts.filter(p=>p.pf===pf)).filter(p=>p.wp!=null&&p.views>0);if(S.length){const w=S.reduce((a,p)=>a+p.wp,0)/S.length;R.push({k:PF[pf].n+' Shorts',n:S.length,x:w*2,lab:pct(w),c:PF[pf].c})}
+    const sk=posts.filter(p=>p.pf===pf&&p.skip!=null);if(sk.length){const s=sk.reduce((a,p)=>a+p.skip,0)/sk.length;R.push({k:'Swiped in 3s',n:sk.length,x:s*2,lab:pct(s),c:'var(--warn)'})}
+    const cm=posts.filter(p=>p.pf===pf&&p.comp!=null&&p.pf!=='yt'&&p.views>0);if(cm.length){const s=cm.reduce((a,p)=>a+p.comp,0)/cm.length;R.push({k:'Watched to the end',n:cm.length,x:s*2,lab:pct(s),c:PF[pf].c})}}
+  $('#ret').innerHTML=R.length?barRows(R).replace(/<div class="mid"[^>]*><\/div>/g,''):'<p class="note">Watch-time numbers appear once a post has views.</p>';
+  // topics + length
+  const tg=group(L,p=>p.ser);$('#topics').innerHTML=barRows([...tg].map(([k,a])=>({k,n:a.length,x:sg(a.map(p=>p.lift))})).sort((a,b)=>b.x-a.x));
+  const lb=p=>!p.dur?null:p.dur<25?'Under 25s':p.dur<35?'25–34s':p.dur<45?'35–44s':p.dur<60?'45–59s':'60s+';
+  const lg=group(L,lb);$('#lens').innerHTML=barRows(['Under 25s','25–34s','35–44s','45–59s','60s+'].filter(k=>lg.has(k)).map(k=>({k,n:lg.get(k).length,x:sg(lg.get(k).map(p=>p.lift))})));
+  // pairs
+  const PR=pairs();
+  $('#pairs').innerHTML=PR.length?`<thead><tr><th>Video</th>${PFS.map(pf=>`<th class="n">${PF[pf].n}</th>`).join('')}<th>Winner</th></tr></thead><tbody>${PR.map(e=>{const w=PFS.filter(pf=>e.by[pf]).sort((a,b)=>e.by[b].views-e.by[a].views)[0];return`<tr><td>${esc(e.title)}</td>${PFS.map(pf=>`<td class="n">${e.by[pf]?esc(fmt(e.by[pf].views)):'<span class="miss">not posted</span>'}</td>`).join('')}<td><span class="pill" style="--c:${PF[w].c}">${PF[w].n}</span></td></tr>`}).join('')}</tbody>`:'<tbody><tr><td class="note">Post the same Short to two platforms to compare them here.</td></tr></tbody>';
+  // velocity
+  const V=L.map(p=>({p,v24:at24(p)})).filter(o=>o.v24!=null).sort((a,b)=>b.v24-a.v24);
+  $('#vel').innerHTML=V.length>=1?barRows(V.slice(0,8).map(o=>({k:PF[o.p.pf].n+': '+o.p.title,n:1,x:o.v24/Math.max(1,med(V.map(q=>q.v24))),lab:fmt(o.v24),c:PF[o.p.pf].c}))):`<p class="note">Needs a refresh at least a day after a post goes up. Hit “Refresh numbers” once a day and this chart builds itself.</p>`;
+}
+function at24(p){const h=(p.hist||[]).map(([t,v])=>[(t-p.d)/36e5,v]).filter(([a])=>a>=0).sort((a,b)=>a[0]-b[0]);if(!h.length)return null;
+  const hi=h.find(([a])=>a>=24);if(!hi)return null;const lo=[...h].reverse().find(([a])=>a<24)||[0,0];if(hi[0]-lo[0]>36)return null;return lo[1]+(hi[1]-lo[1])*(24-lo[0])/(hi[0]-lo[0]);}
+
+// ---------- Coach ----------
+function paceWeek(pf){const L=shortForm(posts.filter(p=>p.pf===pf));if(!L.length)return 0;const span=Math.max(7,(Date.now()-Math.min(...L.map(p=>+p.d)))/864e5);return L.length/span*7}
+function usedHours(L){return[...new Set(L.filter(p=>p.ht).map(p=>hr(p.d.getHours())))].slice(0,5).join(', ')}
+function bestBlock(L){L=L.filter(p=>p.lift!=null);const g=group(L.filter(p=>p.ht),p=>Math.floor(p.d.getHours()/4));let best=null;for(const[b,a]of g){if(a.length<3)continue;const x=sg(a.map(p=>p.lift));if(!best||x>best.x)best={b,x,n:a.length}}return best}
+function backlog(){const on=new Map();for(const p of posts)if(p.lib){if(!on.has(p.lib))on.set(p.lib,new Set());on.get(p.lib).add(p.pf)}return LIB.map(l=>({...l,on:on.get(l.id)||new Set(),planned:plan.some(x=>x.lib===l.id&&x.status!=='posted')}))}
+function coachData(){
+  const T={};
+  for(const pf of PFS){
+    const L=shortForm(posts.filter(p=>p.pf===pf));const wps=L.filter(p=>p.wp!=null&&p.views>0);
+    const avgW=wps.length?sum(wps,p=>p.avgW)/wps.length:null,avgD=wps.length?sum(wps,p=>p.dur)/wps.length:null;
+    const sk=L.filter(p=>p.skip!=null);
+    T[pf]={n:L.length,pace:paceWeek(pf),best:bestBlock(L),hours:usedHours(L),avgW,avgD,wp:wps.length?sum(wps,p=>p.wp)/wps.length:null,skip:sk.length?sum(sk,p=>p.skip)/sk.length:null,med:med(L.map(p=>p.views)),long:posts.filter(p=>p.pf===pf&&p.kind==='Long video')};
+  }
+  return T;
+}
+const TARGET={tt:{w:10,txt:'1–2 a day'},ig:{w:7,txt:'1 a day'},yt:{w:7,txt:'1 Short a day + 1 long video every 1–2 weeks'}};
+function renderCoach(){
+  const T=coachData(),BL=backlog(),un=BL.filter(l=>!l.long&&l.on.size===0),part=BL.filter(l=>!l.long&&l.on.size>0&&l.on.size<3);
+  const moves=[];
+  const r=ratio('tt','ig');
+  if(un.length)moves.push({c:'var(--ink)',b:`You have ${un.length} finished Shorts nobody has seen yet. Ship one every day.`,t:`At 1 a day across all three apps that's ${un.length} days of content already made. Consistency is the biggest lever a new channel has: the apps learn who to show you to only when you keep posting. The Plan tab's auto-fill schedules them for you.`});
+  if(r&&r.x>=1.5)moves.push({c:'var(--ig)',b:`Instagram is getting ${mult(1/r.x)} of TikTok's views on the same video. Fix the Reel, not the content.`,t:`The same Short does ${mult(r.x)} better on TikTok (${r.n} pair${r.n>1?'s':''}). Instagram leans harder on the first frame and on shares/sends. Test: post the Reel 2–3 hours after TikTok instead of at the same time, open on a text hook in the first frame, and keep the caption to one line plus 3–5 hashtags.`});
+  const tt=T.tt;if(tt.wp!=null&&tt.wp<.45)moves.push({c:'var(--tt)',b:`People leave your TikToks after about ${Math.round(tt.avgW)} seconds of ${Math.round(tt.avgD)}. Make the next three 25–30 seconds long.`,t:`Average watched: ${pct(tt.wp)}. Finished: ${pct(sum(shortForm(posts.filter(p=>p.pf==='tt')).filter(p=>p.comp!=null),p=>p.comp)/Math.max(1,shortForm(posts.filter(p=>p.pf==='tt')).filter(p=>p.comp!=null).length))}. Shorter cuts that loop back to the hook raise completion, and completion is what pushes a video to more For You feeds. The tracker will show whether it worked in the “Video length” chart.`});
+  if(part.length)moves.push({c:'var(--yt)',b:`${part.length} Short${part.length>1?'s are':' is'} only on some platforms. Fill the gaps.`,t:part.slice(0,4).map(l=>`“${l.t}”: missing on ${PFS.filter(pf=>!l.on.has(pf)).map(pf=>PF[pf].n).join(' & ')}`).join('. ')+'.'});
+  const longY=T.yt.long.length;moves.push({c:'var(--yt)',b:`Use Shorts as trailers for your long videos.`,t:`You have ${longY} long video${longY===1?'':'s'} on YouTube. Every Short from that video should link to it: on YouTube use the “Related video” link on the Short; on TikTok and Instagram, point to it in the caption. Your urine Short already does this. That's how Shorts viewers turn into subscribers.`});
+  $('#moves').innerHTML=moves.slice(0,4).map(m=>`<div class="move" style="--c:${m.c}"><b>${esc(m.b)}</b><span>${esc(m.t)}</span></div>`).join('');
+  const t0=T.tt;$('#c-head').textContent=moves.length?'Your next moves':'You\'re on track';
+  $('#cards').innerHTML=PFS.map(pf=>{const t=T[pf];
+    const whenTxt=t.best?`Best so far: ${BLOCKS[t.best.b]} (${mult(t.best.x)} your typical, ${t.best.n} posts). Keep most posts there and test one new slot a week.`:`Not enough posts to call it yet${t.hours?` (you've posted around ${t.hours})`:''}. Run the time test: rotate 8am, 1pm and 7pm your time. Auto-fill does the rotating, and this card names a winner once a slot has 3+ posts.`;
+    const oftenTxt=`Now: about ${t.pace.toFixed(1)} Shorts a week. Aim for ${TARGET[pf].txt}.`+(t.pace<TARGET[pf].w*.7?' Posting more often is your quickest win right now.':' Good pace. Keep it steady.');
+    const fix=pf==='ig'?(t.skip!=null?`${pct(t.skip)} of viewers swipe away in the first 3 seconds. Put the strangest word (“URINE”, “BLOOD”) on screen in frame one, with no slow intro.`:'Watch the skip rate once Reels have views.'):pf==='tt'?(t.wp!=null?`Viewers watch ${pct(t.wp)} of each video on average. Land the payoff fact before second ${Math.max(8,Math.round((t.avgW||12)-3))}.`:'Watch-time appears after views come in.'):(t.n?`YouTube Shorts need 1–2 days to get going, and analytics lag 2–3 days. Judge them at day 3, not hour 3.`:'Post your Shorts here too: YouTube Shorts feed your long videos directly.');
+    const what=pf==='yt'?'Shorts cut from your long videos, each linked to its full video. The long video goes out on a fixed day each week.':pf==='tt'?'Your weirdest, grossest single facts. One fact per video, no setup.':'The same Shorts, but give the Reel a text-on-screen hook in frame one.';
+    return`<div class="cc" style="--c:${PF[pf].c}"><h3>${PF[pf].n}</h3><dl><dt>When</dt><dd>${esc(whenTxt)}</dd><dt>How often</dt><dd>${esc(oftenTxt)}</dd><dt>What</dt><dd>${esc(what)}</dd><dt>Fix next</dt><dd>${esc(fix)}</dd></dl></div>`}).join('');
+}
+
+// ---------- AI coach ----------
+let sampleFn=null,aiPlan=null;
+function context(){
+  const T=coachData();const BL=backlog();
+  return{today:ymd(new Date()),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,channel:'Unfamous History: animated "a day in the life of an ordinary person from history" videos (long videos 7–9 min on YouTube) cut into 20–50s Shorts posted to TikTok, Instagram Reels and YouTube Shorts. Every fact is sourced.',
+    accounts:acct,
+    perPlatform:Object.fromEntries(PFS.map(pf=>[PF[pf].n,{shorts:T[pf].n,postsPerWeek:+T[pf].pace.toFixed(1),typicalViews:T[pf].med,avgWatchedShare:T[pf].wp,avgSecondsWatched:T[pf].avgW,avgLength:T[pf].avgD,skipRate3s:T[pf].skip,bestTimeBlock:T[pf].best?{block:BLOCKS[T[pf].best.b],lift:T[pf].best.x,posts:T[pf].best.n}:null}])),
+    posts:posts.slice(0,60).map(p=>({platform:PF[p.pf].n,kind:p.kind,posted_local:p.d.toLocaleString(),hoursOld:Math.round(p.age*24),title:p.title,seconds:Math.round(p.dur)||null,views:p.views,likes:p.likes,shares:p.shares,saves:p.saves,comments:p.comments,watchedShare:p.wp,vsTypical:p.lift==null?'too new':+p.lift.toFixed(2)})),
+    patterns:patterns(settled(posts)).slice(0,8).map(p=>({factor:p.name,lift:+p.x.toFixed(2),postsWith:p.a,postsWithout:p.b})),
+    crossPlatformPairs:pairs().map(e=>({title:e.title,views:Object.fromEntries(Object.entries(e.by).map(([k,p])=>[PF[k].n,p.views]))})),
+    backlog:BL.filter(l=>l.on.size<3).map(l=>({id:l.id,title:l.t,fromVideo:l.v,longVideo:!!l.long,alreadyOn:[...l.on].map(pf=>PF[pf].n),alreadyPlanned:l.planned})),
+    calendar:plan.filter(x=>x.status!=='posted').map(x=>({date:x.date,time:x.time,title:x.title,platforms:x.pf}))};
+}
+function parseJSON(t){const m=String(t).match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}}
+async function buildPlan(){
+  const b=$('#mkplan');b.disabled=true;b.textContent='Thinking…';$('#aiout').innerHTML='<p class="note">Reading your numbers…</p>';
+  const prompt=`You are a blunt, practical social media coach for a small history channel. Using ONLY the data below plus well-known platform mechanics, write a 14-day posting plan that maximizes engagement and teaches the tracker the best posting times.
+Rules: be specific (dates, local times, which platform, which backlog item). Where the data is too thin to support a claim, say it's a test. Prefer scheduling unposted backlog items by their id. Don't invent numbers.
+Return ONLY JSON: {"headline":string (one sentence: the main direction),"why":string (2-3 sentences citing their numbers),"cadence":[{"platform":"TikTok|Instagram|YouTube","perWeek":number,"times":[ "HH:MM" ],"note":string}],"schedule":[{"date":"YYYY-MM-DD","time":"HH:MM","platforms":["TikTok","Instagram","YouTube"],"backlogId":string|null,"title":string,"why":string}],"experiments":[{"test":string,"measure":string}],"stop":[string]}
+DATA:
+${JSON.stringify(context())}`;
+  try{
+    const r=await sampleFn(prompt,{modelTier:'complex',onText:({text})=>{$('#aiout').innerHTML=`<p class="note">Writing the plan… ${esc(String(text.length))} characters</p>`}});
+    const j=parseJSON(r.text);if(!j)throw{message:'The coach answered in an unexpected format. Try again.'};
+    aiPlan=j;showPlan(j);store.set('uh-aiplan',j);
+    if(db)try{await db.doc('coach/plan').set({plan:JSON.stringify(j),at:Date.now()})}catch(e){}
+  }catch(e){$('#aiout').innerHTML=`<p class="note">${esc(e&&e.code==='not_granted'?'The coach needs permission to use Claude on this page.':e&&e.code==='rate_limited'?'The coach is busy. Try again in a minute.':(e&&e.message)||'Something went wrong.')}</p>`}
+  b.disabled=false;b.textContent='Rebuild my 2-week plan';
+}
+const pfOf=n=>({tiktok:'tt',instagram:'ig',youtube:'yt'})[String(n).toLowerCase()];
+function showPlan(j){
+  const S=Array.isArray(j.schedule)?j.schedule:[];
+  $('#aiout').innerHTML=`<h3 style="font-size:22px;margin-top:8px">${esc(j.headline||'')}</h3><p>${esc(j.why||'')}</p>
+  ${Array.isArray(j.cadence)?`<div class="coach">${j.cadence.map(c=>{const pf=pfOf(c.platform)||'yt';return`<div class="cc" style="--c:${PF[pf].c}"><h3>${esc(c.platform)}: ${esc(String(c.perWeek))}/week</h3><div>${esc((c.times||[]).join(', '))}</div><div class="note">${esc(c.note||'')}</div></div>`}).join('')}</div>`:''}
+  <h3 style="margin-top:18px">Day by day</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th>Where</th><th>Post</th><th>Why</th></tr></thead><tbody>${S.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.time)}</td><td>${esc((s.platforms||[]).join(', '))}</td><td>${esc(s.title)}</td><td class="note">${esc(s.why||'')}</td></tr>`).join('')}</tbody></table></div>
+  ${Array.isArray(j.experiments)&&j.experiments.length?`<h3 style="margin-top:18px">Experiments</h3><ol>${j.experiments.map(x=>`<li><b>${esc(x.test)}</b><br><span class="note">Measure: ${esc(x.measure)}</span></li>`).join('')}</ol>`:''}
+  ${Array.isArray(j.stop)&&j.stop.length?`<h3>Stop doing</h3><ul>${j.stop.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+  $('#addplan').hidden=!S.length;
+}
+async function addAIPlan(){
+  const S=(aiPlan&&aiPlan.schedule)||[];let n=0;
+  for(const s of S){if(!/^\d{4}-\d\d-\d\d$/.test(s.date||''))continue;const pf=(s.platforms||[]).map(pfOf).filter(Boolean);
+    if(plan.some(x=>x.date===s.date&&x.time===s.time&&x.title===s.title))continue;
+    await savePlan({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:s.date,time:/^\d\d:\d\d$/.test(s.time||'')?s.time:'13:00',pf:pf.length?pf:['tt','ig','yt'],title:String(s.title||'Post').slice(0,140),lib:LIB.some(l=>l.id===s.backlogId)?s.backlogId:null,status:'planned'});n++}
+  $('#addplan').textContent=`Added ${n} posts to the calendar`;renderPlan();
+}
+async function ask(e){e.preventDefault();const q=$('#q').value.trim();if(!q||!sampleFn)return;$('#ans').textContent='Thinking…';
+  try{const r=await sampleFn(`You are a practical social media coach for a small history channel. Answer the question in under 150 words, citing their numbers where relevant and saying plainly when data is too thin. Plain text, no markdown.\nQUESTION: ${q}\nDATA: ${JSON.stringify(context())}`,{cache:false,onText:({text})=>{$('#ans').textContent=text}});$('#ans').textContent=r.text}
+  catch(err){$('#ans').textContent=err&&err.code==='rate_limited'?'The coach is busy. Try again in a minute.':(err&&err.message)||'Something went wrong.'}}
+
+// ---------- Plan ----------
+async function savePlan(x){const i=plan.findIndex(y=>y.id===x.id);if(i>=0)plan[i]=x;else plan.push(x);store.set('uh-plan',plan);if(db)try{await db.doc('plan/'+x.id).set(x)}catch(e){msg('Could not save to the shared calendar. It is kept in this browser for now.')}}
+async function delPlan(id){plan=plan.filter(x=>x.id!==id);store.set('uh-plan',plan);if(db)try{await db.doc('plan/'+id).delete()}catch(e){}}
+function renderPlan(){
+  const today=ymd(new Date());const by=group(plan.filter(x=>x.date>=today||x.status!=='posted'),x=>x.date);
+  const days=[...by.keys()].sort();
+  $('#cal').innerHTML=days.length?days.map(d=>{const dd=new Date(d+'T12:00');return`<div class="day"><div class="d">${esc(dd.toLocaleDateString(undefined,{weekday:'long'}))}<small>${esc(dd.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}${d<today?' · overdue':''}</small></div><div>${by.get(d).sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="slot" data-id="${esc(x.id)}"><span class="t">${esc(fmtTime(x.time))}</span><span class="ti">${esc(x.title)}</span>${(x.pf||[]).map(pf=>PF[pf]?`<span class="pill" style="--c:${PF[pf].c}">${PF[pf].n}</span>`:'').join(' ')}<select aria-label="Status" data-act="st">${['planned','ready','posted'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select><button type="button" data-act="del" aria-label="Remove">Remove</button></div>`).join('')}</div></div>`}).join(''):'<p class="note" style="margin-top:18px">Nothing scheduled yet. Auto-fill, the coach\'s plan, or the form above will fill this in.</p>';
+  $('#plan-st').textContent=plan.length?`${plan.filter(x=>x.status!=='posted').length} upcoming`:'';
+  $('#libl').innerHTML=LIB.map(l=>`<option value="${esc(l.t)}">`).join('');
+}
+const fmtTime=t=>{const[h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+async function autofill(){
+  const BL=backlog().filter(l=>!l.long&&l.on.size<3&&!l.planned);
+  const T=coachData();const best=['tt','ig','yt'].map(pf=>T[pf].best).filter(Boolean).sort((a,b)=>b.x-a.x)[0];
+  const rot=best?[String(best.b*4+2).padStart(2,'0')+':00']:['08:00','13:00','19:00'];
+  let n=0,d=new Date();d.setHours(12);
+  for(let i=1;i<=7&&n<BL.length;i++){d.setDate(d.getDate()+1);const day=ymd(d);if(plan.some(x=>x.date===day&&x.status!=='posted'))continue;const l=BL[n++];
+    await savePlan({id:'p'+Date.now().toString(36)+n,date:day,time:rot[i%rot.length],pf:PFS.filter(pf=>!l.on.has(pf)),title:l.t,lib:l.id,status:'planned'})}
+  $('#plan-st').textContent=n?`Added ${n} posts. Times rotate ${rot.map(fmtTime).join(' / ')} so the tracker learns your best slot.`:'Every day this week already has something planned.';renderPlan();renderLibrary();
+}
+
+// ---------- Library ----------
+function renderLibrary(){
+  const BL=backlog();const sh=BL.filter(l=>!l.long);
+  const full=sh.filter(l=>l.on.size===3).length,none=sh.filter(l=>l.on.size===0).length;
+  $('#l-head').textContent=`${none} of ${sh.length} Shorts haven't been posted anywhere yet`;
+  $('#lk').innerHTML=[['On all 3 platforms',full,'var(--good)'],['On some',sh.length-full-none,'var(--warn)'],['Not posted yet',none,'var(--ink)'],['Long videos on YouTube',BL.filter(l=>l.long&&l.on.has('yt')).length+' of '+BL.filter(l=>l.long).length,'var(--yt)']].map(([a,b,c])=>`<div class="kpi" style="--c:${c}"><div class="h">${a}</div><div class="big">${esc(String(b))}</div></div>`).join('');
+  const views=(id,pf)=>{const p=posts.find(p=>p.lib===id&&p.pf===pf);return p?`<a href="${esc(safeUrl(p.url))}">${esc(fmt(p.views))}</a>`:'<span class="miss">—</span>'};
+  let cur='';
+  $('#lib').innerHTML=`<thead><tr><th>Piece</th>${PFS.map(pf=>`<th style="text-align:center"><span class="dot" style="background:${PF[pf].c}"></span> ${PF[pf].n}</th>`).join('')}<th>Next</th></tr></thead><tbody>${BL.map(l=>{let head='';if(l.v!==cur){cur=l.v;head=`<tr><td colspan="5" style="font-weight:800;padding-top:20px">${esc(l.v)}</td></tr>`}
+    return head+`<tr><td>${l.long?'<b>Long video:</b> ':''}${esc(l.t)}</td>${PFS.map(pf=>`<td class="p">${l.long&&pf!=='yt'?'<span class="miss">n/a</span>':views(l.id,pf)}</td>`).join('')}<td class="note">${l.planned?'Planned':l.long?(l.on.has('yt')?'Live':'Upload'):l.on.size===3?'Done':l.on.size?'Fill gaps':'Ready to post'}</td></tr>`}).join('')}</tbody>`;
+}
+
+// ---------- Posts ----------
+let sortK='d',sortD=-1;
+function renderPosts(){
+  const q=($('#srch').value||'').toLowerCase();
+  const L=inScope().filter(p=>!q||p.low.includes(q)).sort((a,b)=>{const x=a[sortK]??-1,y=b[sortK]??-1;return(x>y?1:x<y?-1:0)*sortD});
+  const H=[['pf','Platform'],['title','Post'],['d','Posted'],['views','Views'],['eng','Engaged'],['wp','Watched'],['lift','vs typical']];
+  $('#all').innerHTML=`<thead><tr>${H.map(([k,l])=>`<th class="${['views','eng','wp','lift'].includes(k)?'n':''}"><button type="button" data-k="${k}">${l}${sortK===k?(sortD>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${L.map(p=>`<tr><td><span class="pill" style="--c:${PF[p.pf].c}">${PF[p.pf].n}</span></td><td>${safeUrl(p.url)?`<a href="${esc(p.url)}">${esc(p.title)}</a>`:esc(p.title)}<div class="note">${esc(p.kind)}${p.dur?' · '+Math.round(p.dur)+'s':''} · ${esc(p.ser)}</div></td><td>${esc(when(p))}</td><td class="n">${esc(fmt(p.views))}</td><td class="n">${pct(p.eng)}</td><td class="n">${pct(p.wp)}</td><td class="n">${p.lift==null?'<span class="note">new</span>':mult(p.lift)}</td></tr>`).join('')}</tbody>`;
+}
+
+// ---------- Shell ----------
+const VIEWS=['overview','trends','coach','plan','library','posts'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}$('#scopebar').style.display=['overview','trends','posts'].includes(v)?'':'none';render(v)}
+function render(v){v=v||location.hash.slice(1)||'overview';if(v==='overview')renderOverview();if(v==='trends')renderTrends();if(v==='coach')renderCoach();if(v==='plan')renderPlan();if(v==='library')renderLibrary();if(v==='posts')renderPosts()}
+function renderScope(){$('#scope').innerHTML=[['all','All platforms']].concat(PFS.map(pf=>[pf,PF[pf].n])).map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${scope===k}">${k!=='all'?`<span class="dot" style="background:${PF[k].c}"></span>`:''}${l}</button>`).join('');$('#scopenote').textContent=scope==='all'?'Platforms are compared against their own normal, so they can be read together.':''}
+function msg(t){const m=$('#msg');m.textContent=t;m.hidden=!t}
+function stamp(){$('#fresh').textContent='Numbers from Windsor.ai · '+new Date(lastSync).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+
+window.addEventListener('hashchange',route);
+$('#scope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.s;store.set('uh-scope',scope);renderScope();render()});
+$('#srch').addEventListener('input',renderPosts);
+$('#all').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='title'||k==='pf'?1:-1}renderPosts()});
+$('#cal').addEventListener('change',async e=>{const s=e.target.closest('select');if(!s)return;const id=s.closest('.slot').dataset.id;const x=plan.find(y=>y.id===id);if(x){await savePlan({...x,status:s.value})}});
+$('#cal').addEventListener('click',async e=>{const b=e.target.closest('button[data-act=del]');if(!b)return;await delPlan(b.closest('.slot').dataset.id);renderPlan()});
+$('#addf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#f-title').value.trim();const pf=[...document.querySelectorAll('#addf .chk input:checked')].map(i=>i.value);if(!t||!pf.length)return;const l=LIB.find(l=>l.t===t);
+  await savePlan({id:'p'+Date.now().toString(36),date:$('#f-date').value,time:$('#f-time').value,pf,title:t,lib:l?l.id:null,status:'planned'});$('#f-title').value='';renderPlan()});
+$('#autofill').addEventListener('click',autofill);
+$('#mkplan').addEventListener('click',()=>sampleFn&&buildPlan());
+$('#addplan').addEventListener('click',addAIPlan);
+$('#ask').addEventListener('submit',ask);
+{const d=new Date();d.setDate(d.getDate()+1);$('#f-date').value=ymd(d)}
+const ro=new ResizeObserver(()=>{if($('#v-overview').classList.contains('on'))drawTL()});ro.observe($('#tl'));
+
+// local fallbacks
+plan=store.get('uh-plan')||[];
+const savedAI=store.get('uh-aiplan');if(savedAI){aiPlan=savedAI}
+enrich();renderScope();route();stamp();
+if(aiPlan)showPlan(aiPlan);
+
+// ---------- Live: Windsor.ai via connector ----------
+let mcp=null;
+const Q={
+ ig:{connector:'instagram',fields:['date','timestamp','media_id','media_type','media_product_type','media_caption','media_permalink','media_reach','media_views','media_like_count','media_comments_count','media_shares','media_saved','media_reel_avg_watch_time','media_reel_skip_rate'],n:nIG},
+ tt:{connector:'tiktok_organic',fields:['date','video_id','video_create_datetime','video_caption','video_duration','video_views_count','video_likes','video_comments','video_shares','video_favorites','video_average_time_watched','video_full_watched_rate','video_new_followers','video_share_url'],n:nTT},
+ yt:{connector:'youtube',fields:['video','video_title','published_at','video_length','video_view_count','video_like_count','video_comment_count','videourl'],n:nYT}
+};
+const AQ={yt:{connector:'youtube',fields:['subscriber_count'],k:'subscriber_count',label:'subscribers'},ig:{connector:'instagram',fields:['followers_count'],k:'followers_count',label:'followers'},tt:{connector:'tiktok_organic',fields:['total_followers_count'],k:'total_followers_count',label:'followers'}};
+function rowsOf(res){
+  let p=res&&res.payload;
+  if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
+  if((!p||typeof p!=='object')&&res&&Array.isArray(res.content)){for(const c of res.content){if(c.type==='text'){try{p=JSON.parse(c.text);break}catch(e){}}}}
+  if(!p||typeof p!=='object')return{pending:false,rows:null};
+  if(p.status==='pending'&&!p.data)return{pending:true,rows:null};
+  const rows=Array.isArray(p)?p:Array.isArray(p.data)?p.data:Array.isArray(p.result)?p.result:null;
+  return{pending:false,rows};
+}
+async function pull(input){
+  for(let i=0;i<6;i++){
+    const res=await mcp.callTool(SRV,'get_data',input,{cache:false});
+    const r=rowsOf(res);if(!r.pending)return r.rows;
+  }
+  throw{code:'slow',message:'Windsor.ai is still preparing this report. Try again in a few minutes.'};
+}
+const ERR={needs_reauth:'Reconnect Windsor.ai in claude.ai Settings → Connectors.',server_not_connected:'Windsor.ai isn\'t connected. Check claude.ai Settings → Connectors.',not_in_manifest:'Windsor.ai is turned off for this page.',blocked_by_policy:'Windsor.ai isn\'t available on this page.',approval_required:'Allow Windsor.ai for this page, then press Refresh again.',selection_required:'Choose which Windsor.ai connection to use, then refresh.',server_unavailable:'Windsor.ai didn\'t answer. Try again shortly.',held_export:''};
+async function refresh(){
+  if(!mcp){msg('Live refresh works when this page is open in Claude with the Windsor.ai connector. Showing the saved snapshot.');return}
+  const b=$('#refresh');b.disabled=true;b.textContent='Refreshing…';msg('');
+  const at=Date.now();const fails=[];let changed=[];
+  for(const pf of PFS){
+    try{
+      const rows=await pull({connector:Q[pf].connector,fields:Q[pf].fields,date_preset:'last_29dT',reasoning:'Refresh post stats for the posting dashboard'});
+      for(const r of rows||[]){const p=Q[pf].n(r);if(!p.id||p.id==='undefined')continue;const o=P.get(key(p));addRaw(p,at);if(!o||o.views!==p.views||!o.hist||o.hist.length!==P.get(key(p)).hist.length)changed.push(key(p))}
+    }catch(e){fails.push(PF[pf].n+': '+(ERR[e.code]??e.message??'failed'))}
+    try{const rows=await pull({connector:AQ[pf].connector,fields:AQ[pf].fields,date_preset:'last_7dT',reasoning:'Follower count for the posting dashboard'});const v=rows&&rows[0]&&rows[0][AQ[pf].k];if(v!=null)acct={...acct,[pf]:{followers:num(v),label:AQ[pf].label}}}catch(e){}
+  }
+  if(fails.length<3){lastSync=at;store.set('uh-sync',at)}
+  if(db){for(const k of changed){try{await db.doc('posts/'+k).set(P.get(k))}catch(e){}}try{await db.doc('meta/acct').set({acct,at})}catch(e){}}
+  else store.set('uh-posts',[...P.values()]);
+  enrich();stamp();render();
+  msg(fails.length?('Some numbers could not refresh. '+fails.join(' ')):'');
+  b.disabled=false;b.textContent='Refresh numbers';
+}
+$('#refresh').addEventListener('click',refresh);
+
+// restore local archive if no db
+{const lp=store.get('uh-posts');if(Array.isArray(lp))for(const p of lp)if(p&&p.pf&&p.id){const o=P.get(key(p));if(!o||(p.seen||0)>=(o.seen||0))P.set(key(p),{...p,hist:mergeH(o&&o.hist,p.hist)})}
+ const ls=store.get('uh-sync');if(ls>lastSync)lastSync=ls;enrich();stamp();render()}
+function mergeH(a,b){const m=new Map();for(const h of[...(a||[]),...(b||[])])m.set(h[0],h);return[...m.values()].sort((x,y)=>x[0]-y[0]).slice(-40)}
+
+(async()=>{
+  try{const c=window.claude;if(!c||!c.use)return;
+    c.use('sample').then(s=>{sampleFn=s;if(!s){$('#mkplan').disabled=true;$('#ai-note').textContent='The AI coach works when this page is open in Claude.'}});
+    c.use('mcp').then(m=>{mcp=m});
+    const d=await c.use('db');if(!d)return;db=d;
+    try{
+      const ps=await db.collection('posts').get();
+      for(const s of ps.docs){const p=s.data();if(!p||!p.pf)continue;const o=P.get(key(p));P.set(key(p),(!o||(p.seen||0)>=(o.seen||0))?{...p,hist:mergeH(o&&o.hist,p.hist)}:{...o,hist:mergeH(o.hist,p.hist)});lastSync=Math.max(lastSync,p.seen||0)}
+      const a=await db.doc('meta/acct').get();if(a.exists&&a.data().acct)acct=a.data().acct;
+      const pl=await db.collection('plan').get();if(!pl.metadata||!pl.metadata.fromCache||pl.docs.length){const remote=pl.docs.map(s=>s.data());const ids=new Set(remote.map(x=>x.id));const localOnly=plan.filter(x=>!ids.has(x.id));plan=[...remote,...localOnly];for(const x of localOnly){try{await db.doc('plan/'+x.id).set(x)}catch(e){}}store.set('uh-plan',plan)}
+      const cp=await db.doc('coach/plan').get();if(cp.exists){try{aiPlan=JSON.parse(cp.data().plan);showPlan(aiPlan)}catch(e){}}
+    }catch(e){}
+    enrich();stamp();render();
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
