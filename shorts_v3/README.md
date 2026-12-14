@@ -120,7 +120,7 @@ Sources: Juvenal 3.36; Gerome, Pollice Verso (1872); missio in mosaics and inscr
 ```
 
 ## g2_referees
-**Title:** Gladiator Fights Had Referees
+**Title:** Gladiator Fights to the Death Had Referees
 
 **Description:**
 ```
@@ -263,7 +263,7 @@ Sources: Bone needles from the Upper Palaeolithic; Mezhyrich fauna; Sungir buria
 ```
 
 ## i5_flour
-**Title:** Flour 10,000 Years Before Farming
+**Title:** People Made Flour Before Farming Existed
 
 **Description:**
 ```
@@ -302,7 +302,7 @@ Sources: Lascaux; stone fat lamps; Snow 2013 on hand stencils
 ```
 
 ## i8_age30
-**Title:** Did Ice Age People Really Die at 30?
+**Title:** The Ice Age 'Died at 30' Myth
 
 **Description:**
 ```

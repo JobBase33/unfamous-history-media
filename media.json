@@ -282,5 +282,247 @@
     }
    ]
   }
+ ],
+ "standalone_shorts": [
+  {
+   "id": "shorts_v3/r1_laundry",
+   "file": "shorts_v3/r1_laundry.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r1_laundry.mp4",
+   "seconds": 31.2,
+   "title": "Romans Washed Their Clothes in Pee",
+   "description": "Roman laundries cleaned wool with stale urine, collected from pots on street corners. The ammonia did the work, and Emperor Vespasian taxed it.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r2_garum",
+   "file": "shorts_v3/r2_garum.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r2_garum.mp4",
+   "seconds": 30.3,
+   "title": "Rome's Favourite Sauce Was Rotten Fish",
+   "description": "Garum: fermented fish sauce, poured on almost everything in Rome. Basically ketchup's smelly grandpa.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r3_grain",
+   "file": "shorts_v3/r3_grain.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r3_grain.mp4",
+   "seconds": 33.5,
+   "title": "Rome's Free Bread Wasn't Bread",
+   "description": "Rome's famous free handout wasn't bread. In 100 AD, citizens got about 30 kg of grain a month, and had to pay a baker to turn it into bread.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r4_soap",
+   "file": "shorts_v3/r4_soap.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r4_soap.mp4",
+   "seconds": 31.3,
+   "title": "Romans Bathed Every Day Without Soap",
+   "description": "No soap at the Roman baths. Romans rubbed in olive oil and scraped it off, dirt and all, with a strigil.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r5_dinner",
+   "file": "shorts_v3/r5_dinner.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r5_dinner.mp4",
+   "seconds": 33.5,
+   "title": "The Catch at a Roman Dinner Party",
+   "description": "At some Roman dinner parties, the host served better food to his friends than to lesser guests at the same table. Pliny the Younger called it disgraceful.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r6_vomitorium",
+   "file": "shorts_v3/r6_vomitorium.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r6_vomitorium.mp4",
+   "seconds": 31.5,
+   "title": "What a Vomitorium Really Was",
+   "description": "A vomitorium wasn't a room for throwing up. It was the passage that 'spewed' crowds out of an amphitheatre.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r7_night",
+   "file": "shorts_v3/r7_night.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r7_night.mp4",
+   "seconds": 32.9,
+   "title": "Ancient Rome Was Loudest at Night",
+   "description": "Carts were mostly banned from Rome's streets by day, so deliveries rumbled through all night. Juvenal said people were dying from lack of sleep.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/r8_kitchen",
+   "file": "shorts_v3/r8_kitchen.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/r8_kitchen.mp4",
+   "seconds": 33.2,
+   "title": "Most Romans Never Had a Kitchen",
+   "description": "Most Romans rented one room with no kitchen, because cooking fires in packed apartment blocks were dangerous. Rome ran on street food.\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #romanempire #shorts",
+   "based_on": "Ordinary day in Rome",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g1_thumbs",
+   "file": "shorts_v3/g1_thumbs.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g1_thumbs.mp4",
+   "seconds": 30.8,
+   "title": "Thumbs Down Meant Death? There's No Proof",
+   "description": "Did thumbs down mean death in the arena? The sources never say which way the thumb turned. The idea mostly comes from an 1872 painting.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g2_referees",
+   "file": "shorts_v3/g2_referees.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g2_referees.mp4",
+   "seconds": 32.7,
+   "title": "Gladiator Fights to the Death Had Referees",
+   "description": "Gladiator fights had referees: the summa rudis and his assistant, who enforced the rules and could even call breaks.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g3_barley",
+   "file": "shorts_v3/g3_barley.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g3_barley.mp4",
+   "seconds": 31.1,
+   "title": "Gladiators Were Nicknamed After Porridge",
+   "description": "Gladiators were nicknamed hordearii, 'barley men', after their grain-and-bean diet. Bones from Ephesus back it up.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g4_mismatch",
+   "file": "shorts_v3/g4_mismatch.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g4_mismatch.mp4",
+   "seconds": 32.5,
+   "title": "Gladiator Fights Were Mismatches on Purpose",
+   "description": "Gladiators were matched against opposite styles on purpose: net and trident against shield and smooth helmet.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g5_volunteers",
+   "file": "shorts_v3/g5_volunteers.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g5_volunteers.mp4",
+   "seconds": 32.9,
+   "title": "Why Free Men Chose to Be Gladiators",
+   "description": "Some free Romans swore an oath to become gladiators, mostly for the signing fee, food and a shot at prize money.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g6_survival",
+   "file": "shorts_v3/g6_survival.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g6_survival.mp4",
+   "seconds": 32.9,
+   "title": "Most Gladiator Fights Didn't End in Death",
+   "description": "Most gladiator fights didn't end in death. Gladiators were expensive, and a dead one could cost the sponsor extra.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g7_blood",
+   "file": "shorts_v3/g7_blood.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g7_blood.mp4",
+   "seconds": 34.1,
+   "title": "Romans Drank Gladiator Blood as Medicine",
+   "description": "Pliny the Elder records that people with epilepsy drank gladiators' blood as a cure. It didn't work.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/g8_morning",
+   "file": "shorts_v3/g8_morning.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/g8_morning.mp4",
+   "seconds": 34.1,
+   "title": "Gladiators Weren't the Morning Show",
+   "description": "At the games, mornings were for animal hunts, midday for executions, and gladiators were the afternoon headline act.\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+   "based_on": "Gladiator",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i1_house",
+   "file": "shorts_v3/i1_house.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i1_house.mp4",
+   "seconds": 30.6,
+   "title": "An Ice Age House Made of Mammoths",
+   "description": "18,000 years ago at Mezhyrich in Ukraine, people built huts from mammoth bones, many probably collected from long-dead mammoths.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i2_caves",
+   "file": "shorts_v3/i2_caves.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i2_caves.mp4",
+   "seconds": 31.0,
+   "title": "Cavemen Didn't Live in Caves",
+   "description": "Most 'cavemen' lived in open camps and rock shelters. Caves are just where their stuff survived best.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i3_bonefire",
+   "file": "shorts_v3/i3_bonefire.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i3_bonefire.mp4",
+   "seconds": 36.3,
+   "title": "Ice Age Fires Without Firewood",
+   "description": "On the treeless Ice Age grassland, people burned bones for fuel. The Mezhyrich hearths are packed with burnt bone.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i4_needles",
+   "file": "shorts_v3/i4_needles.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i4_needles.mp4",
+   "seconds": 32.5,
+   "title": "The Tool That Beat the Ice Age",
+   "description": "The bone sewing needle let Ice Age people make fitted, warm clothes: trousers, hooded coats and boots.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i5_flour",
+   "file": "shorts_v3/i5_flour.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i5_flour.mp4",
+   "seconds": 33.9,
+   "title": "People Made Flour Before Farming Existed",
+   "description": "At Ohalo II, 23,000 years ago, people ground wild grain into flour, about 10,000 years before farming.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i6_puppy",
+   "file": "shorts_v3/i6_puppy.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i6_puppy.mp4",
+   "seconds": 33.3,
+   "title": "14,000 Years Ago, Someone Saved a Puppy",
+   "description": "14,000 years ago at Oberkassel, people nursed a puppy with canine distemper for weeks. Somebody loved that dog.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i7_caveart",
+   "file": "shorts_v3/i7_caveart.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i7_caveart.mp4",
+   "seconds": 33.7,
+   "title": "Why Ice Age People Went Deep Into Caves",
+   "description": "Ice Age people carried fat lamps deep into dark caves to paint, like at Lascaux, with about 600 paintings.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  },
+  {
+   "id": "shorts_v3/i8_age30",
+   "file": "shorts_v3/i8_age30.mp4",
+   "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/shorts_v3/i8_age30.mp4",
+   "seconds": 33.8,
+   "title": "The Ice Age 'Died at 30' Myth",
+   "description": "The low Ice Age 'life expectancy' comes from high child mortality. Those who survived childhood often lived to 60 or 70.\nFull video on our channel\n#iceage #prehistory #history #shorts",
+   "based_on": "Ice Age hunter",
+   "posted": {}
+  }
  ]
 }
