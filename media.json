@@ -1,0 +1,286 @@
+{
+ "updated": "2026-12-14",
+ "note": "Every finished video and Short. Paths are relative to the repo root; raw = direct download. 'posted' lists platforms already posted (date). Short descriptions: on Instagram/TikTok replace the link line with 'Link in bio'.",
+ "videos": [
+  {
+   "id": "video1",
+   "name": "Ordinary day in Rome",
+   "long": {
+    "title": "What an Ordinary Day in Ancient Rome Was Really Like",
+    "path": "video1/main.mp4",
+    "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/main.mp4",
+    "seconds": 543.9,
+    "description_in": null,
+    "thumbnail": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/thumbnail.jpg",
+    "youtube": "https://www.youtube.com/watch?v=MCX-eWVRMOQ",
+    "posted": {
+     "yt": "2026-12-14"
+    }
+   },
+   "shorts": [
+    {
+     "id": "video1/01_most_romans",
+     "file": "video1/shorts/01_most_romans.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/01_most_romans.mp4",
+     "seconds": 33.6,
+     "title": "Most Romans Weren't Emperors. Meet Marcus",
+     "description": "Forget emperors and gladiators. Most people in Rome around 100 AD were ordinary workers renting a room in a crowded apartment block. This is Marcus 👋\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {
+      "tt": "2026-12-14",
+      "ig": "2026-12-14",
+      "yt": "2026-12-14"
+     }
+    },
+    {
+     "id": "video1/02_pee_laundry",
+     "file": "video1/shorts/02_pee_laundry.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/02_pee_laundry.mp4",
+     "seconds": 33.3,
+     "title": "Romans Really Washed Their Clothes in Urine",
+     "description": "Roman laundries (fullonicae) cleaned clothes with stale urine, because the ammonia lifts grease. Emperor Vespasian even taxed the urine collection (Suetonius, Vespasian 23) 💰\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {
+      "tt": "2026-12-14",
+      "ig": "2026-12-14",
+      "yt": "2026-12-14"
+     }
+    },
+    {
+     "id": "video1/03_garum",
+     "file": "video1/shorts/03_garum.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/03_garum.mp4",
+     "seconds": 32.0,
+     "title": "Garum: Ancient Rome's Fermented Fish Ketchup",
+     "description": "Rome was full of street-food bars, and on almost everything went garum: fish left to ferment in salt for weeks 🐟\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {
+      "tt": "2026-12-14",
+      "ig": "2026-12-14",
+      "yt": "2026-12-14"
+     }
+    },
+    {
+     "id": "video1/04_grain_dole",
+     "file": "video1/shorts/04_grain_dole.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/04_grain_dole.mp4",
+     "seconds": 35.1,
+     "title": "Rome's Free \"Bread\" Dole Was Actually Grain",
+     "description": "In Marcus's time the free food from the state wasn't bread. It was about 30 kilos of wheat a month, which you then had to carry home and get baked yourself 🌾\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video1/05_no_soap",
+     "file": "video1/shorts/05_no_soap.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/05_no_soap.mp4",
+     "seconds": 28.1,
+     "title": "How Romans Got Clean Without Soap",
+     "description": "At the Roman baths there was no soap. You rubbed on olive oil, then scraped it off, along with the dirt and sweat, with a curved metal tool called a strigil 🫒\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video1/06_rigged_dinner",
+     "file": "video1/shorts/06_rigged_dinner.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/06_rigged_dinner.mp4",
+     "seconds": 31.6,
+     "title": "The Rigged Roman Dinner Party Pliny Hated",
+     "description": "At some Roman dinner parties the host and his friends got the good food, and everyone else got worse food at the same table. Pliny the Younger called it disgraceful (Letters 2.6) 🍷\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video1/07_vomitorium",
+     "file": "video1/shorts/07_vomitorium.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/07_vomitorium.mp4",
+     "seconds": 12.6,
+     "title": "The Vomitorium Myth, Busted",
+     "description": "A vomitorium was the exit passage of an amphitheater, which \"spewed out\" the crowd. It was never a room for throwing up 🏟️\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video1/08_roman_night",
+     "file": "video1/shorts/08_roman_night.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video1/shorts/08_roman_night.mp4",
+     "seconds": 30.5,
+     "title": "Why Nights in Ancient Rome Were So Loud",
+     "description": "Wheeled carts were banned from Rome's streets in the daytime, so deliveries rumbled all night. Juvenal said going out to dinner without making your will was careless (Satire 3) 🌙\nFull video: https://www.youtube.com/watch?v=MCX-eWVRMOQ\n#ancientrome #history #shorts",
+     "posted": {}
+    }
+   ]
+  },
+  {
+   "id": "video2",
+   "name": "Gladiator",
+   "long": {
+    "title": "What a Day as a Roman Gladiator Was Really Like",
+    "path": "video2/A_Day_in_the_Life_of_a_Gladiator.mp4",
+    "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/A_Day_in_the_Life_of_a_Gladiator.mp4",
+    "seconds": 412.5,
+    "description_in": "video2/UPLOAD_KIT.md",
+    "thumbnail": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/thumbnail_A.jpg",
+    "youtube": "https://www.youtube.com/watch?v=pSnlWqiGdAE",
+    "posted": {
+     "yt": "2026-12-14"
+    }
+   },
+   "shorts": [
+    {
+     "id": "video2/01_thumbs_myth",
+     "file": "video2/shorts/01_thumbs_myth.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/01_thumbs_myth.mp4",
+     "seconds": 24.7,
+     "title": "Thumbs Down Meant Death? Nobody Actually Knows",
+     "description": "Roman writers say the crowd \"turned the thumb\" (Juvenal 3.36), but never say which way. The famous thumbs-down idea mostly comes from an 1872 painting, Pollice Verso by Gérôme 👍👎\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/02_referees",
+     "file": "video2/shorts/02_referees.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/02_referees.mp4",
+     "seconds": 26.2,
+     "title": "Gladiator Fights Had Referees",
+     "description": "Gladiator fights weren't a free-for-all. Mosaics like the ones at Zliten and Bignor show referees with long sticks, and fights could pause for breaks 🏟️\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/03_barley_men",
+     "file": "video2/shorts/03_barley_men.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/03_barley_men.mp4",
+     "seconds": 27.3,
+     "title": "Why Gladiators Were Called \"Barley Men\"",
+     "description": "Pliny the Elder says gladiators were nicknamed hordearii, \"barley men\" (Natural History 18.14). Bones from a gladiator cemetery at Ephesus show a diet of mostly grain and beans, plus a drink made from plant ash 🌾\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/04_mismatch",
+     "file": "video2/shorts/04_mismatch.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/04_mismatch.mp4",
+     "seconds": 33.8,
+     "title": "Every Gladiator Fight Was a Mismatch, on Purpose",
+     "description": "Each gladiator type was built to fight one specific opponent. A murmillo fought a thraex; a retiarius, with a net and trident, fought a secutor, whose smooth helmet gave the net nothing to catch on. Speed against protection: that was the show ⚔️\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/05_the_oath",
+     "file": "video2/shorts/05_the_oath.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/05_the_oath.mp4",
+     "seconds": 30.8,
+     "title": "Some Gladiators Volunteered. This Was Their Oath",
+     "description": "Not every gladiator was a slave or prisoner. Some free men signed up, and swore to be \"burned, bound, beaten and killed by the sword\" (Petronius, Satyricon 117) ⚔️\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/06_did_they_die",
+     "file": "video2/shorts/06_did_they_die.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/06_did_they_die.mp4",
+     "seconds": 28.9,
+     "title": "Did Most Gladiators Die in the Arena?",
+     "description": "Probably not in most fights. Trained gladiators were expensive, and sponsors had to pay extra if one was killed (Gaius, Institutes 3.146). Historians estimate most fights ended without a death, though the numbers are debated 🛡️\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/07_gladiator_blood",
+     "file": "video2/shorts/07_gladiator_blood.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/07_gladiator_blood.mp4",
+     "seconds": 30.8,
+     "title": "Some Romans Drank Gladiator Blood",
+     "description": "Pliny the Elder says some people drank gladiators' blood as a \"cure\" for epilepsy (Natural History 28.4). Gladiators were also celebrities: a Pompeii graffito calls one \"the heartthrob of the girls\" 🩸\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video2/08_morning_show",
+     "file": "video2/shorts/08_morning_show.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video2/shorts/08_morning_show.mp4",
+     "seconds": 34.6,
+     "title": "Gladiators Didn't Fight in the Morning",
+     "description": "The morning at the games belonged to the animal hunts. For his war victory, Trajan held games lasting 123 days (Cassius Dio 68.15). Seneca wandered in at midday and called what he saw \"pure murder\" (Letters 7) 🦁\nFull video: https://www.youtube.com/watch?v=pSnlWqiGdAE\n#gladiator #ancientrome #history #shorts",
+     "posted": {}
+    }
+   ]
+  },
+  {
+   "id": "video3",
+   "name": "Ice Age hunter",
+   "long": {
+    "title": "What a Day as a \"Caveman\" Was Really Like (18,000 Years Ago)",
+    "path": "video3/A_Day_in_the_Life_of_an_Ice_Age_Hunter.mp4",
+    "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/A_Day_in_the_Life_of_an_Ice_Age_Hunter.mp4",
+    "seconds": 481.1,
+    "description_in": "video3/UPLOAD_KIT.md",
+    "thumbnail": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/thumbnail_A.jpg",
+    "youtube": null,
+    "posted": {}
+   },
+   "shorts": [
+    {
+     "id": "video3/01_mammoth_house",
+     "file": "video3/shorts/01_mammoth_house.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/01_mammoth_house.mp4",
+     "seconds": 24.5,
+     "title": "His House Was Built From Mammoth Bones",
+     "description": "At Mezhyrich in Ukraine, archaeologists found round huts with walls of mammoth skulls, jaws and tusks. One is dated to about 18,000 years ago 🦣\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/02_not_caves",
+     "file": "video3/shorts/02_not_caves.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/02_not_caves.mp4",
+     "seconds": 28.3,
+     "title": "Most \"Cavemen\" Didn't Live in Caves",
+     "description": "Most Ice Age people lived in open camps and rock shelters. We call them \"cavemen\" mainly because caves are where their things survived best 🏕️\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/03_bone_fire",
+     "file": "video3/shorts/03_bone_fire.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/03_bone_fire.mp4",
+     "seconds": 28.6,
+     "title": "Ice Age People Burned Bones for Fuel",
+     "description": "Almost no trees on the Ice Age grassland, so people burned bones. The hearths at Mezhyrich are full of burnt bone and almost no wood charcoal. Yes, it smelled 🔥🦴\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/04_needles",
+     "file": "video3/shorts/04_needles.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/04_needles.mp4",
+     "seconds": 32.1,
+     "title": "Ice Age People Sewed With Needles",
+     "description": "By 18,000 years ago, people in Europe sewed fitted trousers, hooded coats and boots with bone needles, the same basic design we still use 🪡\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/05_flour",
+     "file": "video3/shorts/05_flour.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/05_flour.mp4",
+     "seconds": 25.7,
+     "title": "Flour, 10,000 Years Before Farming",
+     "description": "At Ohalo II in Israel, about 23,000 years ago, people ate more than 140 kinds of plants, and left a grinding stone with wild-grain starch still on it. That's flour 🌾\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/06_puppy",
+     "file": "video3/shorts/06_puppy.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/06_puppy.mp4",
+     "seconds": 24.5,
+     "title": "14,000 Years Ago, Someone Nursed a Sick Puppy",
+     "description": "The oldest burial we're sure is a dog, at Oberkassel in Germany, is a puppy that had canine distemper for weeks. Without people nursing it, it would have died much sooner 🐶\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/07_cave_art",
+     "file": "video3/shorts/07_cave_art.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/07_cave_art.mp4",
+     "seconds": 35.3,
+     "title": "Why Ice Age People Went Into Deep Caves",
+     "description": "Around the same time, people painted the cave of Lascaux in France by the light of stone lamps burning animal fat. Some hand outlines may have been made by women 🎨\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    },
+    {
+     "id": "video3/08_die_at_30",
+     "file": "video3/shorts/08_die_at_30.mp4",
+     "raw": "https://raw.githubusercontent.com/JobBase33/unfamous-history-media/main/video3/shorts/08_die_at_30.mp4",
+     "seconds": 30.5,
+     "title": "Did Ice Age People Really Die at 30?",
+     "description": "Not quite. The average was low because so many children died young. In hunter-gatherer groups studied in modern times, people who survive childhood often live into their 60s or 70s 🦴\nFull video on our channel\n#iceage #prehistory #history #shorts",
+     "posted": {}
+    }
+   ]
+  }
+ ]
+}
