@@ -75,3 +75,16 @@ gladiator, roman gladiator, gladiators, day in the life, a day in the life of a 
 
 ## 2. Shorts (Instagram, TikTok, YouTube)
 See the table below once the clips are cut.
+
+| # | File | Length | On-screen hook | Source |
+|---|---|---|---|---|
+| 1 | `shorts/01_thumbs_myth.mp4` | 0:30 | Thumbs down? Nobody actually knows | Juvenal 3.36; Gérôme 1872; Suetonius, *Claudius* 21 |
+| 2 | `shorts/02_referees.mp4` | 0:21 | Gladiator fights had REFEREES | Zliten & Bignor mosaics; Horace, *Ep.* 1.19.47 |
+| 3 | `shorts/03_barley_men.mp4` | 0:41 | Gladiators were called 'barley men' | Pliny, *NH* 18.14, 36.203; Lösch et al. 2014 |
+| 4 | `shorts/04_mismatch.mp4` | 0:37 | Every gladiator fight was a mismatch, on purpose | reliefs, mosaics, Pompeii helmets |
+| 5 | `shorts/05_the_oath.mp4` | 0:20 | Some gladiators VOLUNTEERED | Petronius, *Sat.* 117; Seneca, *Ep.* 37 |
+| 6 | `shorts/06_did_they_die.mp4` | 0:48 | Did most gladiators die in the arena? | Gaius 3.146; Ville 1981 (hedged); Galen |
+| 7 | `shorts/07_gladiator_blood.mp4` | 0:46 | Some Romans drank gladiator blood | CIL IV 4342; Pliny, *NH* 28.4; Martial |
+| 8 | `shorts/08_morning_show.mp4` | 0:39 | Gladiators didn't fight in the morning | Cassius Dio 68.15; Seneca, *Ep.* 7 |
+
+**Suggested order:** 2 (referees), 7 (blood), 1 (thumbs) first: they have the strongest hooks. On YouTube, set each Short's "Related video" to the main video.
