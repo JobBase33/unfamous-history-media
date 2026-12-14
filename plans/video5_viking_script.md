@@ -1,4 +1,4 @@
-# Video 4: Script (DRAFT for approval)
+# Video 5: Script (DRAFT for approval)
 **"What a Day as a Viking Was Really Like (Hedeby, 965 AD)"**
 
 - About 1,240 words, roughly **8.5 minutes** at Video 3's pace

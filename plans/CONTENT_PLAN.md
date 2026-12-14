@@ -9,23 +9,19 @@ For every era: one **day in the life** video (8–9 min, a stick-figure guide fr
 |---|---|---|---|
 | 1 | Ordinary Roman, c. 100 AD | Marcus | Live |
 | 2 | Roman gladiator | Felix | Live |
-| 3 | Ice Age hunter, 18,000 years ago | Tam | Scheduled |
-| **4** | **Viking-age trader, Hedeby, c. 965 AD** | **Ulf (comb-maker)** | **Script drafted: `video4_script.md`** |
-| 5 | Medieval knight, 1400s | tbd | Idea |
+| 3 | Ice Age hunter, 18,000 years ago | Tam | Scheduled (its ending teases the knight) |
+| **4** | **Medieval knight, Norfolk, 1449** | **Sir Hugh** | **Script + 8 Shorts drafted: `video4_knight_script.md`, `SCRIPTS_knight.md`** |
+| **5** | **Viking-age trader, Hedeby, c. 965 AD** | **Ulf (comb-maker)** | **Script approved + 8 Shorts drafted: `video5_viking_script.md`, `SCRIPTS_viking.md`** |
 | 6 | Ancient Egyptian pyramid worker | tbd | Idea |
 | 7 | Pirate, Golden Age (c. 1700s) | tbd | Idea |
 | 8 | Victorian London worker | tbd | Idea |
 | 9 | Wild West | tbd | Idea |
 
-### Viking Short ideas (open-loop format)
-1. Vikings never wore horned helmets. The horns came from an 1876 opera.
-2. Saturday was "washing day". Vikings were cleaner than the English liked.
-3. A visitor said Hedeby's singing sounded like barking dogs.
-4. Viking men wore eye make-up.
-5. Vikings tested coins by stabbing them (test cuts, hacksilver).
-6. One mould made crosses and Thor's hammers side by side.
-7. You use a Viking king's name every day (Bluetooth).
-8. A woman in Hedeby could divorce her husband whenever she wanted.
+### Viking Shorts
+Scripted: `SCRIPTS_viking.md` (8).
+
+### Knight Shorts
+Scripted: `SCRIPTS_knight.md` (8): crane myth, paying not to be a knight, the goose that was a "fish", fighting on foot, ransom, rank and hunting birds, the pointy-shoe law, Malory in prison.
 
 ### Viking myths episode (about 1 hour): myths and hooks
 Each segment opens a loop with the hook, explains where the myth came from, gives the evidence, closes the loop, and teases the next myth. Ideas only; nothing is scripted yet.
@@ -50,7 +46,7 @@ Each segment opens a loop with the hook, explains where the myth came from, give
 **Whole-episode loop:** tease no. 13 at the start ("one of these 'myths' is actually true, and you probably don't believe it"), and reveal it near the end.
 
 ### Viking day in the life
-Drafted as Ulf, a comb-maker in the trading town of Hedeby, c. 965 (`video4_script.md`). Alternative from the call: a farmer who sometimes goes raiding, living in a longhouse (morning chores, a trading trip, a feast, sagas by the fire). Pick one before production.
+Approved: Ulf, a comb-maker in the trading town of Hedeby, c. 965 (`video5_viking_script.md`).
 
 ## 2. Weekly hour-long episodes: one category each
 Not tied to one era's day in the life. Each is a single theme, about an hour, built on open loops (each segment raises a question and answers it, then teases the next).
