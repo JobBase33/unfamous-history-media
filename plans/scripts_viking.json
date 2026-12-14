@@ -1,0 +1,82 @@
+[
+ {
+  "id": "k1_horns",
+  "v": "viking",
+  "title": "Vikings Never Wore Horned Helmets",
+  "hook": "Vikings never wore horned helmets. Blame an opera.",
+  "body": "Only one nearly complete Viking helmet has ever been found, in Norway. It's a plain iron cap with a guard around the eyes. No horns. Horned helmets did exist in Scandinavia, but about seventeen hundred years earlier. So where did the Viking horns come from?",
+  "answer": "In 1876, costume designer Carl Emil Doepler put horns on the singers in Wagner's opera, The Ring. Real Vikings would not: horns are just handles for your enemy.",
+  "src": "Gjermundbu helmet (Museum of Cultural History, Oslo); Veksø helmets c. 900 BC (National Museum of Denmark); Doepler's costumes, Bayreuth 1876",
+  "words": 81
+ },
+ {
+  "id": "k2_saturday",
+  "v": "viking",
+  "title": "Saturday Was Viking Washing Day",
+  "hook": "Vikings were filthy barbarians. Except they had a washing day.",
+  "body": "Viking graves and towns are full of combs, tweezers, and tiny spoons for cleaning your ears. One English chronicle complained that Danish men combed their hair every day, bathed every Saturday, and changed their clothes often. So why was it complaining?",
+  "answer": "It made them far too popular with English women. In Old Norse, Saturday was laugardagur: washing day. In Icelandic, it still is. So this Saturday, have a bath. It's tradition.",
+  "src": "Chronicle attributed to John of Wallingford (13th c.); comb, tweezer and ear-spoon finds (Birka, York); laugardagur etymology",
+  "words": 81
+ },
+ {
+  "id": "k3_singing",
+  "v": "viking",
+  "title": "The Worst Music Review in Viking History",
+  "hook": "A visitor to a Viking town wrote the worst music review in history.",
+  "body": "Around 965, Ibrahim al-Turtushi, a traveller from Muslim Spain, visited Hedeby, a Viking trading town in what's now Germany. He noted that women there could divorce their husbands whenever they liked. Then he heard them sing.",
+  "answer": "He wrote: 'Never did I hear more horrible singing. It is a growl coming out of their throats, like the barking of dogs, only much more beastly.' Nobody asked for an encore.",
+  "src": "Ibrahim ibn Yaqub al-Turtushi via al-Qazwini; trans. Lunde & Stone, Ibn Fadlan and the Land of Darkness (2012)",
+  "words": 82
+ },
+ {
+  "id": "k4_makeup",
+  "v": "viking",
+  "title": "Viking Men Wore Eye Make-Up",
+  "hook": "Viking warriors had a beauty secret. And it wasn't the beard.",
+  "body": "Viking graves hold combs, tweezers and ear spoons. And around 965, a traveller from Muslim Spain visited the Viking town of Hedeby, and noticed something about the men and the women.",
+  "answer": "They both wore eye make-up. He wrote that it made their beauty never fade, only grow. We don't know exactly what they used. But yes: the guy with the axe may have been wearing eyeliner.",
+  "src": "Ibrahim ibn Yaqub al-Turtushi via al-Qazwini (Lunde & Stone 2012); grooming finds (Birka)",
+  "words": 77
+ },
+ {
+  "id": "k5_coins",
+  "v": "viking",
+  "title": "Why Vikings Stabbed Their Money",
+  "hook": "Vikings stabbed their money before they spent it.",
+  "body": "Viking traders didn't care what a coin said. They cared what it weighed. Silver was chopped into pieces, called hacksilver, and weighed on small folding scales. Much of it arrived as Arabic coins, called dirhams. So why stab them?",
+  "answer": "To check they were silver all the way through. A fake had cheaper metal inside, and a knife cut showed it. Archaeologists find coins covered in these nicks. Try that at the supermarket.",
+  "src": "Dirhams in Scandinavian hoards, e.g. Spillings, Gotland (Pettersson 2009); test cuts and the bullion economy (Kershaw, Viking Identities, 2013)",
+  "words": 80
+ },
+ {
+  "id": "k6_mould",
+  "v": "viking",
+  "title": "One Viking Mould Made Crosses and Thor's Hammers",
+  "hook": "One Viking craftsman sold to Christians and pagans at the same time.",
+  "body": "In the 900s, Denmark was turning Christian. King Harald Bluetooth even had it carved on a giant runestone. Some people now wore a cross. Others still wore Thor's hammer. So what's a jewellery maker to do?",
+  "answer": "Make both. At Trendgården in Denmark, archaeologists found a soapstone mould that could cast crosses and Thor's hammers side by side. Whatever you believed, he had you covered. That's not faith. That's business.",
+  "src": "Jelling stone (DR 42); Trendgården mould, 10th c. (National Museum of Denmark)",
+  "words": 81
+ },
+ {
+  "id": "k7_bluetooth",
+  "v": "viking",
+  "title": "You Use a Viking King's Name Every Day",
+  "hook": "You've probably used a Viking king's name today.",
+  "body": "Harald Gormsson ruled Denmark in the 900s. He united Danish lands and made Denmark Christian. He also had a nickname, and nobody's sure where it came from. Maybe a dead tooth.",
+  "answer": "Bluetooth. In 1997, engineers needed a name for a wireless link that would unite different devices, the way Harald united Denmark. The logo is his initials, in runes. So when your headphones connect, thank Harald.",
+  "src": "Jelling stone (DR 42); Bluetooth SIG, origin of the name (Jim Kardach, 1997); runes ᚼ ᛒ",
+  "words": 74
+ },
+ {
+  "id": "k8_job",
+  "v": "viking",
+  "title": "Most Vikings Weren't Vikings",
+  "hook": "Most Vikings weren't Vikings.",
+  "body": "In Old Norse, víking meant a raiding trip overseas, and a víkingr was someone who went on one. The raids were real: Lindisfarne in 793, and Paris in 845, where the Frankish king paid seven thousand pounds of silver to make them leave. But most Scandinavians never went.",
+  "answer": "They were farmers, fishers and craftspeople, making combs and selling fish. Viking was something you did, like a business trip. A very violent business trip.",
+  "src": "Old Norse usage (Cleasby–Vigfusson); Anglo-Saxon Chronicle 793; Annals of St-Bertin 845",
+  "words": 77
+ }
+]
