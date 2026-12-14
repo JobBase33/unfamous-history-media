@@ -94,6 +94,92 @@ def apply_media(items):
         if m['posted']: it['posted'] = m['posted']
     return items
 
+# Standalone Shorts (shorts_v3/, listed in media.json as standalone_shorts) replace the
+# older cut-downs on the same topic (REPLACES); once the old one
+# isn't posted anywhere it drops off the list. Match keys: the new title, plus a phrase from
+# the voiceover so a renamed upload is still found.
+GROUP = {'r': ('video1', 'Rome'), 'g': ('video2', 'Gladiators'), 'i': ('video3', 'Ice Age')}
+# Which older Short each new one replaces (same topic). New Shorts not listed replace nothing.
+REPLACES = {
+ "n_r1_laundry": "v1s2",
+ "n_r2_garum": "v1s3",
+ "n_r3_grain": "v1s4",
+ "n_r4_soap": "v1s5",
+ "n_r5_dinner": "v1s6",
+ "n_r6_vomitorium": "v1s7",
+ "n_r7_night": "v1s8",
+ "n_g1_thumbs": "v2s1",
+ "n_g2_referees": "v2s2",
+ "n_g3_barley": "v2s3",
+ "n_g4_mismatch": "v2s4",
+ "n_g5_volunteers": "v2s5",
+ "n_g6_survival": "v2s6",
+ "n_g7_blood": "v2s7",
+ "n_g8_morning": "v2s8",
+ "n_i1_house": "v3s1",
+ "n_i2_caves": "v3s2",
+ "n_i3_bonefire": "v3s3",
+ "n_i4_needles": "v3s4",
+ "n_i5_flour": "v3s5",
+ "n_i6_puppy": "v3s6",
+ "n_i7_caveart": "v3s7",
+ "n_i8_age30": "v3s8"
+}
+STANDALONE_K = {
+ "n_r1_laundry": "romans washed their clothes in pee|ammonia did the work",
+ "n_r2_garum": "rome's favourite sauce was rotten fish|smelly grandpa",
+ "n_r3_grain": "rome's free bread wasn't bread|30 kg of grain",
+ "n_r4_soap": "romans bathed every day without soap|dirt and all, with a strigil",
+ "n_r5_dinner": "the catch at a roman dinner party|lesser guests",
+ "n_r6_vomitorium": "what a vomitorium really was|spewed' crowds",
+ "n_r7_night": "ancient rome was loudest at night|dying from lack of sleep",
+ "n_r8_kitchen": "most romans never had a kitchen|ran on street food",
+ "n_g1_thumbs": "thumbs down meant death\\? there's no proof|which way the thumb turned",
+ "n_g2_referees": "gladiator fights to the death had referees|summa rudis",
+ "n_g3_barley": "gladiators were nicknamed after porridge|grain\\-and\\-bean diet",
+ "n_g4_mismatch": "gladiator fights were mismatches on purpose|opposite styles on purpose",
+ "n_g5_volunteers": "why free men chose to be gladiators|signing fee",
+ "n_g6_survival": "most gladiator fights didn't end in death|dead one could cost",
+ "n_g7_blood": "romans drank gladiator blood as medicine|it didn't work",
+ "n_g8_morning": "gladiators weren't the morning show|afternoon headline act",
+ "n_i1_house": "an ice age house made of mammoths|long\\-dead mammoths",
+ "n_i2_caves": "cavemen didn't live in caves|where their stuff survived",
+ "n_i3_bonefire": "ice age fires without firewood|packed with burnt bone",
+ "n_i4_needles": "the tool that beat the ice age|fitted, warm clothes",
+ "n_i5_flour": "people made flour before farming existed|ground wild grain into flour",
+ "n_i6_puppy": "14,000 years ago, someone saved a puppy|somebody loved that dog",
+ "n_i7_caveart": "why ice age people went deep into caves|carried fat lamps",
+ "n_i8_age30": "the ice age 'died at 30' myth|high child mortality"
+}
+
+def add_standalone(items):
+    path = os.path.join(ROOT, 'media.json')
+    if not os.path.exists(path):
+        return items
+    media = json.load(open(path, encoding='utf-8'))
+    by_id = {it['id']: it for it in items}
+    new = []
+    for sh in media.get('standalone_shorts', []):
+        rel = sh.get('file') or ''
+        base = os.path.basename(rel)[:-4]
+        m = re.match(r'([a-z])(\d+)_', base)
+        if not m or not os.path.exists(os.path.join(ROOT, rel)):
+            continue
+        folder, group = GROUP.get(m.group(1), (None, m.group(1)))
+        nid = 'n_' + base
+        old = by_id.get(REPLACES.get('n_' + base, ''))
+        if old is not None:
+            old['replacedBy'] = nid
+        title = sh.get('title') or base
+        it = {'id': nid, 'v': f'{group}: new standalone Shorts', 'parent': sh.get('based_on') or NAMES.get(folder),
+              't': title, 'path': rel, 'size': os.path.getsize(os.path.join(ROOT, rel)),
+              'dur': round(sh['seconds']) if sh.get('seconds') else dur(os.path.join(ROOT, rel)),
+              'k': STANDALONE_K.get(nid) or re.escape(title.lower())}
+        if sh.get('description'): it['desc'] = sh['description']
+        if sh.get('posted'): it['posted'] = sh['posted']
+        new.append(it)
+    return new + items
+
 def main():
     folders = sorted([d for d in os.listdir(ROOT) if re.fullmatch(r'video\d+', d)], key=lambda d: int(d[5:]))
     items = []
@@ -120,7 +206,7 @@ def main():
                 hook = hook.replace("'", "'")
                 items.append({'id': f'v{n}s{i}', 'v': label, 't': hook, 'path': rel,
                               'size': os.path.getsize(os.path.join(ROOT, rel)), 'dur': dur(os.path.join(ROOT, rel)), 'k': ov[1]})
-    items = apply_media(items)
+    items = add_standalone(apply_media(items))
     data = json.dumps({'raw': RAW, 'items': items}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = open(PAGE, encoding='utf-8').read()
     new, count = re.subn(r'(<script id="files" type="application/json">)[\s\S]*?(</script>)',
