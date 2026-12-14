@@ -115,11 +115,11 @@ a.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bor
 a.btnl.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .file .nm{font-weight:700}.file .meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:4px}
-.file .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.file .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:480px}
 .file .acts button,.file .acts a{min-height:40px}
 .on{font-weight:700}.on.no{color:var(--mut);font-weight:500;text-decoration:line-through}
 .grp{font-weight:800;font-size:18px;margin:26px 0 4px}
-@media(max-width:600px){.file{grid-template-columns:1fr}.file .acts{justify-content:flex-start}}
+@media(max-width:600px){.file{grid-template-columns:1fr}.file .acts{justify-content:flex-start;max-width:none}}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;font-size:14px}.day{grid-template-columns:1fr}.kpi .big{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -136,6 +136,11 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .un{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
 .un:first-child{border-top:0}.un .k{font-size:22px;font-weight:800;color:var(--mut)}
 .warn{color:var(--warn);font-weight:700}
+.cks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.ck{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 8px;border:1.5px solid var(--line);border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;user-select:none}
+.ck input{width:20px;height:20px;margin:0;accent-color:var(--c);cursor:pointer}
+.ck:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.ck:has(input:disabled){cursor:default}.ck input:disabled{cursor:default}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -232,7 +237,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
     <p class="lede">Every video and Short you've made, ready to download. A file moves to <b>Posted</b> on its own once the tracker sees it live on every platform it belongs on (TikTok, Instagram and YouTube for Shorts; YouTube for long videos). You can also move files by hand.</p>
     <div class="tools"><div class="seg" id="folder" role="group" aria-label="Folder"></div><a class="btnl" id="zip" href="https://github.com/JobBase33/unfamous-history-media/archive/refs/heads/main.zip">Download everything (.zip)</a></div>
     <div id="flist"></div>
-    <p class="note">Each caption button gives you that platform's caption ready to paste: trimmed to the length that works there, #shorts removed outside YouTube, and the link swapped for “link in bio” on TikTok and Instagram. YouTube gets two buttons: a title that fits YouTube's 100-character limit, and the full description with the video link. Download opens the video in a new tab. On a computer it saves or plays; use Save there if it plays. On a phone, tap Share, then Save Video. New videos appear here once they're added to the repo and the page is rebuilt.</p>
+    <p class="note">Tick each platform as you post to it; once every box is ticked the file moves to Posted. Boxes the tracker has already seen live are ticked for you. Each caption button gives you that platform's caption ready to paste: trimmed to the length that works there, #shorts removed outside YouTube, and the link swapped for “link in bio” on TikTok and Instagram. YouTube gets two buttons: a title that fits YouTube's 100-character limit, and the full description with the video link. Download opens the video in a new tab. On a computer it saves or plays; use Save there if it plays. On a phone, tap Share, then Save Video. New videos appear here once they're added to the repo and the page is rebuilt.</p>
   </section>
 
   <section class="view" id="v-library">
@@ -590,7 +595,7 @@ function paceWeek(pf){const L=shortForm(posts.filter(p=>p.pf===pf));if(!L.length
 function usedHours(L){return[...new Set(L.filter(p=>p.ht).map(p=>hr(p.d.getHours())))].slice(0,5).join(', ')}
 function bestBlock(L){L=L.filter(p=>p.lift!=null);const g=group(L.filter(p=>p.ht),p=>Math.floor(p.d.getHours()/4));let best=null;for(const[b,a]of g){if(a.length<3)continue;const x=sg(a.map(p=>p.lift));if(!best||x>best.x)best={b,x,n:a.length}}return best}
 function backlog(){const on=new Map();for(const p of posts)if(p.lib){if(!on.has(p.lib))on.set(p.lib,new Set());on.get(p.lib).add(p.pf)}
-  for(const l of LIB)for(const pf of Object.keys(l.posted||{}))if(PF[pf]){if(!on.has(l.id))on.set(l.id,new Set());on.get(l.id).add(pf)}return LIB.map(l=>{const o=on.get(l.id)||new Set();const need=l.long?['yt']:PFS;const auto=need.every(pf=>o.has(pf));const st=fstate[l.id];return{...l,on:o,need,auto,posted:st==='posted'||(st!=='todo'&&auto),planned:plan.some(x=>x.lib===l.id&&x.status!=='posted')}})}
+  for(const l of LIB)for(const pf of Object.keys(l.posted||{}))if(PF[pf]){if(!on.has(l.id))on.set(l.id,new Set());on.get(l.id).add(pf)}return LIB.map(l=>{const seen=new Set(on.get(l.id)||[]);const o=new Set(seen);for(const[pf,v]of Object.entries(fdone[l.id]||{}))if(v&&PF[pf])o.add(pf);const need=l.long?['yt']:PFS;const auto=need.every(pf=>o.has(pf));const st=fstate[l.id];return{...l,on:o,seen,need,auto,posted:st==='posted'||(st!=='todo'&&auto),planned:plan.some(x=>x.lib===l.id&&x.status!=='posted')}})}
 function coachData(){
   const T={};
   for(const pf of PFS){
@@ -750,10 +755,10 @@ function renderLibrary(){
 }
 
 // ---------- Files ----------
-let fstate=store.get('uh-files')||{};let folder='todo';
+let fstate=store.get('uh-files')||{};let fdone=store.get('uh-fdone')||{};let folder='todo';
 const mb=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':Math.round(b/1e6)+' MB';
 const mmss=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
-async function setFile(id,st){fstate={...fstate,[id]:st};store.set('uh-files',fstate);renderFiles();if(db)try{await db.doc('files/'+id).set({id,state:st,at:Date.now()})}catch(e){msg('Could not save the move for everyone. It is kept in this browser.')}}
+async function setFile(id,st){fstate={...fstate,[id]:st};store.set('uh-files',fstate);renderFiles();if(db)try{await db.doc('files/'+id).set({id,state:st,done:fdone[id]||{},at:Date.now()})}catch(e){msg('Could not save the move for everyone. It is kept in this browser.')}}
 function renderFiles(){
   const BL=backlog();const todo=BL.filter(l=>!l.posted),done=BL.filter(l=>l.posted);
   $('#f-head').textContent=todo.length?`${todo.length} file${todo.length>1?'s':''} ready to post`:'Everything has been posted';
@@ -761,13 +766,19 @@ function renderFiles(){
   const L=folder==='todo'?todo:done;let cur='',h='';
   for(const l of L){if(l.v!==cur){cur=l.v;h+=`<div class="grp">${esc(l.v)}</div>`}
     const url=RAW+l.path.split('/').map(encodeURIComponent).join('/');
-    const miss=l.need.filter(pf=>!l.on.has(pf));const plats=l.need.filter(pf=>l.on.has(pf)).map(pf=>`<span class="on" style="color:${PF[pf].c}">✓ ${PF[pf].n}</span>`).join('')+(miss.length?`<span>Needs: ${miss.map(pf=>PF[pf].n).join(', ')}</span>`:'');
+    const plats='';const cks=`<div class="cks" role="group" aria-label="Posted on">${l.need.map(pf=>{const auto=l.seen.has(pf);return`<label class="ck" style="--c:${PF[pf].c}"${auto?' title="The tracker sees this live, so it stays checked"':''}><input type="checkbox" data-pf="${pf}"${l.on.has(pf)?' checked':''}${auto?' disabled':''}> ${PF[pf].n}</label>`}).join('')}</div>`;
     const ex=(l.extras||[]).filter(p=>!/\.md$/i.test(p)).map(p=>`<a href="${esc(RAW+p.split('/').map(encodeURIComponent).join('/'))}">${esc(p.split('/').pop())}</a>`).join(' · ');
     const kitp=(l.extras||[]).find(p=>/\.md$/i.test(p));
-    h+=`<div class="file" data-id="${esc(l.id)}"><div><div class="nm">${l.long?'Long video: ':''}${esc(l.t)}</div><div class="meta"><span>${esc(l.path.split('/').pop())}</span><span>${esc(mmss(l.dur))}</span>${!l.long&&l.dur&&l.dur>rules().tt.len+6?`<span class="warn" title="Your viewers watch about ${rules().tt.len}s">Long for your audience</span>`:''}<span>${esc(mb(l.size))}</span>${plats}${l.planned?'<span class="tag">in calendar</span>':''}${fstate[l.id]==='posted'&&!l.auto?'<span class="tag">moved by hand</span>':''}${l.yt&&safeUrl(l.yt)?`<a href="${esc(l.yt)}">Watch on YouTube</a>`:''}</div>${ex||kitp?`<div class="meta">${ex}${kitp?`${ex?' · ':''}<a href="https://github.com/JobBase33/unfamous-history-media/blob/main/${esc(kitp)}">Upload kit</a>`:''}</div>`:''}</div>
+    h+=`<div class="file" data-id="${esc(l.id)}"><div><div class="nm">${l.long?'Long video: ':''}${esc(l.t)}</div>${cks}<div class="meta"><span>${esc(l.path.split('/').pop())}</span><span>${esc(mmss(l.dur))}</span>${!l.long&&l.dur&&l.dur>rules().tt.len+6?`<span class="warn" title="Your viewers watch about ${rules().tt.len}s">Long for your audience</span>`:''}<span>${esc(mb(l.size))}</span>${plats}${l.planned?'<span class="tag">in calendar</span>':''}${fstate[l.id]==='posted'&&!l.auto?'<span class="tag">moved by hand</span>':''}${l.yt&&safeUrl(l.yt)?`<a href="${esc(l.yt)}">Watch on YouTube</a>`:''}</div>${ex||kitp?`<div class="meta">${ex}${kitp?`${ex?' · ':''}<a href="https://github.com/JobBase33/unfamous-history-media/blob/main/${esc(kitp)}">Upload kit</a>`:''}</div>`:''}</div>
     <div class="acts"><a class="btnl pri" href="${esc(url)}">Download</a>${l.desc?(l.long?`<button type="button" data-copy="${esc(l.desc)}" data-lab="Copy description">Copy description</button>`:l.need.filter(pf=>!l.on.has(pf)).concat(l.need.filter(pf=>l.on.has(pf))).slice(0,3).map(pf=>pf==='yt'?`<button type="button" data-copy="${esc(ytTitle(l))}" data-lab="YouTube title" title="${esc(ytTitle(l))}">YouTube title</button><button type="button" data-copy="${esc(tailor(l.desc,'yt'))}" data-lab="YouTube description">YouTube description</button>`:`<button type="button" data-copy="${esc(tailor(l.desc,pf))}" data-lab="${PF[pf].n} caption">${PF[pf].n} caption</button>`).join('')):''}<button type="button" data-copy="${esc(url)}" data-lab="Copy link">Copy link</button><button type="button" data-mv="${l.posted?'todo':'posted'}">${l.posted?'Move back':'Mark posted'}</button></div></div>`}
   $('#flist').innerHTML=h||`<p class="note" style="margin-top:18px">${folder==='todo'?'Nothing left to post. Nice.':'Nothing posted yet.'}</p>`;
 }
+async function setDone(id,pf,v){fdone={...fdone,[id]:{...(fdone[id]||{}),[pf]:v}};store.set('uh-fdone',fdone);
+  const st=fstate[id]==='posted'?'posted':null;fstate={...fstate,[id]:st};store.set('uh-files',fstate);
+  const l=backlog().find(x=>x.id===id);enrich();renderFiles();
+  msg(l&&v&&l.need.every(p=>l.on.has(p))?`“${l.t}” is done everywhere, so it moved to Posted.`:'');
+  if(db)try{await db.doc('files/'+id).set({id,state:st,done:fdone[id],at:Date.now()})}catch(e){msg('Could not save the check for everyone. It is kept in this browser.')}}
+$('#flist').addEventListener('change',e=>{const c=e.target.closest('input[data-pf]');if(!c)return;setDone(c.closest('.file').dataset.id,c.dataset.pf,c.checked)});
 $('#folder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;folder=b.dataset.f;renderFiles()});
 $('#flist').addEventListener('click',async e=>{const c=e.target.closest('button[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied'}catch(err){c.textContent='Copy failed'}setTimeout(()=>c.textContent=c.dataset.lab||'Copy link',1500);return}
   const m=e.target.closest('button[data-mv]');if(m){const id=m.closest('.file').dataset.id;const l=backlog().find(x=>x.id===id);await setFile(id,m.dataset.mv==='todo'?'todo':'posted');if(m.dataset.mv==='todo'&&l&&l.auto)msg('The tracker sees this one live everywhere, so it stays in To post only until you move it again.')}});
@@ -874,7 +885,7 @@ function mergeH(a,b){const m=new Map();for(const h of[...(a||[]),...(b||[])])m.s
       for(const s of ps.docs){const p=s.data();if(!p||!p.pf)continue;const o=P.get(key(p));P.set(key(p),(!o||(p.seen||0)>=(o.seen||0))?{...p,hist:mergeH(o&&o.hist,p.hist)}:{...o,hist:mergeH(o.hist,p.hist)});lastSync=Math.max(lastSync,p.seen||0)}
       const a=await db.doc('meta/acct').get();if(a.exists&&a.data().acct)acct=a.data().acct;
       const pl=await db.collection('plan').get();if(!pl.metadata||!pl.metadata.fromCache||pl.docs.length){const remote=pl.docs.map(s=>s.data());const ids=new Set(remote.map(x=>x.id));const localOnly=plan.filter(x=>!ids.has(x.id));plan=[...remote,...localOnly];for(const x of localOnly){try{await db.doc('plan/'+x.id).set(x)}catch(e){}}store.set('uh-plan',plan)}
-      const fs=await db.collection('files').get();if(fs.docs.length){const o={...fstate};for(const d of fs.docs){const x=d.data();if(x&&x.id)o[x.id]=x.state}fstate=o;store.set('uh-files',fstate)}
+      const fs=await db.collection('files').get();if(fs.docs.length){const o={...fstate};const dn={...fdone};for(const d of fs.docs){const x=d.data();if(x&&x.id){o[x.id]=x.state;if(x.done)dn[x.id]=x.done}}fstate=o;fdone=dn;store.set('uh-files',fstate);store.set('uh-fdone',fdone)}
       const cp=await db.doc('coach/plan').get();if(cp.exists){try{aiPlan=JSON.parse(cp.data().plan);showPlan(aiPlan)}catch(e){}}
     }catch(e){}
     enrich();stamp();render();
