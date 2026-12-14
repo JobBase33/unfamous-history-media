@@ -232,7 +232,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;d
     <p class="lede">Every video and Short you've made, ready to download. A file moves to <b>Posted</b> on its own once the tracker sees it live on every platform it belongs on (TikTok, Instagram and YouTube for Shorts; YouTube for long videos). You can also move files by hand.</p>
     <div class="tools"><div class="seg" id="folder" role="group" aria-label="Folder"></div><a class="btnl" id="zip" href="https://github.com/JobBase33/unfamous-history-media/archive/refs/heads/main.zip">Download everything (.zip)</a></div>
     <div id="flist"></div>
-    <p class="note">Each caption button gives you that platform's caption ready to paste: trimmed to the length that works there, #shorts removed outside YouTube, and the link swapped for “link in bio” on TikTok and Instagram. Download opens the video in a new tab. On a computer it saves or plays; use Save there if it plays. On a phone, tap Share, then Save Video. New videos appear here once they're added to the repo and the page is rebuilt.</p>
+    <p class="note">Each caption button gives you that platform's caption ready to paste: trimmed to the length that works there, #shorts removed outside YouTube, and the link swapped for “link in bio” on TikTok and Instagram. YouTube gets two buttons: a title that fits YouTube's 100-character limit, and the full description with the video link. Download opens the video in a new tab. On a computer it saves or plays; use Save there if it plays. On a phone, tap Share, then Save Video. New videos appear here once they're added to the repo and the page is rebuilt.</p>
   </section>
 
   <section class="view" id="v-library">
@@ -550,6 +550,9 @@ function rules(){
   }
   rulesMemo={p:posts,r:out};return out;
 }
+// YouTube Shorts titles are capped at 100 characters. Use the Short's own title; fall back to the caption's first sentence.
+function clip(t,n){t=String(t||'').replace(/\s+/g,' ').trim();if(t.length<=n)return t;const c=t.slice(0,n-1);const w=c.replace(/\s+\S*$/,'');return(w.length>n*.6?w:c).replace(/[\s,;:–-]+$/,'')+'…'}
+function ytTitle(l){const base=(l.t||'').trim()||firstLine(l.desc).split(/(?<=[.!?])\s/)[0];const t=clip(base,100);return t.length<=90&&!/#\w/.test(t)?t+' #history':t}
 function tailor(desc,pf){
   const R=rules()[pf];let lines=String(desc||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const tags=(String(desc).match(/#[\w]+/g)||[]).filter(t=>!R.drop.includes(t.toLowerCase()));
@@ -762,7 +765,7 @@ function renderFiles(){
     const ex=(l.extras||[]).filter(p=>!/\.md$/i.test(p)).map(p=>`<a href="${esc(RAW+p.split('/').map(encodeURIComponent).join('/'))}">${esc(p.split('/').pop())}</a>`).join(' · ');
     const kitp=(l.extras||[]).find(p=>/\.md$/i.test(p));
     h+=`<div class="file" data-id="${esc(l.id)}"><div><div class="nm">${l.long?'Long video: ':''}${esc(l.t)}</div><div class="meta"><span>${esc(l.path.split('/').pop())}</span><span>${esc(mmss(l.dur))}</span>${!l.long&&l.dur&&l.dur>rules().tt.len+6?`<span class="warn" title="Your viewers watch about ${rules().tt.len}s">Long for your audience</span>`:''}<span>${esc(mb(l.size))}</span>${plats}${l.planned?'<span class="tag">in calendar</span>':''}${fstate[l.id]==='posted'&&!l.auto?'<span class="tag">moved by hand</span>':''}${l.yt&&safeUrl(l.yt)?`<a href="${esc(l.yt)}">Watch on YouTube</a>`:''}</div>${ex||kitp?`<div class="meta">${ex}${kitp?`${ex?' · ':''}<a href="https://github.com/JobBase33/unfamous-history-media/blob/main/${esc(kitp)}">Upload kit</a>`:''}</div>`:''}</div>
-    <div class="acts"><a class="btnl pri" href="${esc(url)}">Download</a>${l.desc?(l.long?`<button type="button" data-copy="${esc(l.desc)}" data-lab="Copy description">Copy description</button>`:l.need.filter(pf=>!l.on.has(pf)).concat(l.need.filter(pf=>l.on.has(pf))).slice(0,3).map(pf=>`<button type="button" data-copy="${esc(tailor(l.desc,pf))}" data-lab="${PF[pf].n} caption">${PF[pf].n} caption</button>`).join('')):''}<button type="button" data-copy="${esc(url)}" data-lab="Copy link">Copy link</button><button type="button" data-mv="${l.posted?'todo':'posted'}">${l.posted?'Move back':'Mark posted'}</button></div></div>`}
+    <div class="acts"><a class="btnl pri" href="${esc(url)}">Download</a>${l.desc?(l.long?`<button type="button" data-copy="${esc(l.desc)}" data-lab="Copy description">Copy description</button>`:l.need.filter(pf=>!l.on.has(pf)).concat(l.need.filter(pf=>l.on.has(pf))).slice(0,3).map(pf=>pf==='yt'?`<button type="button" data-copy="${esc(ytTitle(l))}" data-lab="YouTube title" title="${esc(ytTitle(l))}">YouTube title</button><button type="button" data-copy="${esc(tailor(l.desc,'yt'))}" data-lab="YouTube description">YouTube description</button>`:`<button type="button" data-copy="${esc(tailor(l.desc,pf))}" data-lab="${PF[pf].n} caption">${PF[pf].n} caption</button>`).join('')):''}<button type="button" data-copy="${esc(url)}" data-lab="Copy link">Copy link</button><button type="button" data-mv="${l.posted?'todo':'posted'}">${l.posted?'Move back':'Mark posted'}</button></div></div>`}
   $('#flist').innerHTML=h||`<p class="note" style="margin-top:18px">${folder==='todo'?'Nothing left to post. Nice.':'Nothing posted yet.'}</p>`;
 }
 $('#folder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;folder=b.dataset.f;renderFiles()});
