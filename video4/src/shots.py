@@ -140,6 +140,30 @@ S[12] = [
     sh("h_viking", 12, "They didn't have", spot(.3, .3, 2.0, .02)),
 ]
 
+
+def _flatten(shots):
+    """No zooms or pans: every shot shows the whole picture, still. Back-to-back shots of the
+    same picture become one shot; their labels keep their original start and end times."""
+    out = []
+    for i, sh_ in enumerate(shots):
+        end = shots[i + 1]["t"] if i + 1 < len(shots) else None
+        labs = []
+        for text, lt, until, pos, style in sh_["labels"]:
+            a = sh_["t"] + lt
+            b = sh_["t"] + until if until is not None else end
+            labs.append((text, a, b, pos, style))
+        if out and out[-1]["ref"] == sh_["ref"]:
+            out[-1]["_labs"] += labs
+        else:
+            out.append(dict(ref=sh_["ref"], t=sh_["t"], cam=W, _labs=labs))
+    for o in out:
+        o["labels"] = [(tx, a - o["t"], None if b is None else b - o["t"], pos, st)
+                       for tx, a, b, pos, st in o.pop("_labs")]
+    return out
+
+
+S = {n: _flatten(v) for n, v in S.items()}
+
 if __name__ == "__main__":
     for n in S:
         print(n, [(s["ref"], round(s["t"], 1)) for s in S[n]])
