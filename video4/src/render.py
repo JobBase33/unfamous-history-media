@@ -33,9 +33,9 @@ def smooth(u):
 def view(shot, u):
     """Frame of one shot at progress u (0..1) along its camera move."""
     im = picture(shot.get("ref") or shot["id"])
-    z0, z1, fx0, fy0, fx1, fy1 = shot["cam"]
-    if z0 != z1:  # no zoom-ins / zoom-outs: show the whole picture, still
-        z0 = z1 = 1.0
+    # House rule: stills only. The whole picture, held still: no zoom, crop or pan, whatever "cam" says.
+    z0 = z1 = 1.0
+    fx0 = fy0 = fx1 = fy1 = 0.5
     k = smooth(u)
     z = z0 + (z1 - z0) * k
     fx, fy = fx0 + (fx1 - fx0) * k, fy0 + (fy1 - fy0) * k
